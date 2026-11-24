@@ -65,6 +65,10 @@ away from the keyboard: cats (i photograph them and collect cat facts), doodling
 <td valign="top"><a href="https://github.com/walsoup/f680-repeater"><strong>f680-repeater</strong></a></td>
 <td>turns a zte zxhn f680 router into a routed wi-fi repeater. scripts, payloads and reverse-engineering notes.</td>
 </tr>
+<tr>
+<td valign="top"><a href="https://github.com/walsoup/bobby-bot"><strong>bobby-bot</strong></a></td>
+<td>a discord bot for moderation and chat, with an ai companion and a cat mascot.</td>
+</tr>
 </tbody>
 </table>
 
