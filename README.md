@@ -57,6 +57,14 @@ away from the keyboard: cats (i photograph them and collect cat facts), doodling
 <td valign="top"><a href="https://github.com/walsoup/bitnet"><strong>bitnet</strong></a></td>
 <td>android bluetooth mesh, plus internet sharing over bluetooth without root.<br><br><a href="https://github.com/walsoup"><img alt="android" src="https://img.shields.io/badge/android-1f0f14?style=flat-square&amp;logo=android&amp;logoColor=e0526a"></a> &nbsp; <a href="https://github.com/walsoup"><img alt="unfinished" src="https://img.shields.io/badge/unfinished-c64750?style=flat-square"></a></td>
 </tr>
+<tr>
+<td valign="top"><a href="https://github.com/walsoup/Serifu"><strong>serifu</strong></a></td>
+<td>translates manga, manhua and manhwa in place on android.</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/walsoup/f680-repeater"><strong>f680-repeater</strong></a></td>
+<td>turns a zte zxhn f680 router into a routed wi-fi repeater. scripts, payloads and reverse-engineering notes.</td>
+</tr>
 </tbody>
 </table>
 
