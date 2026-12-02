@@ -755,7 +755,7 @@
       font-weight: 600;
       letter-spacing: 0.02em;
       box-shadow: var(--btn-shadow);
-      opacity: 0.55;
+      opacity: 0;
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
@@ -764,8 +764,7 @@
     }
     body.theme-banana .wal-bottom-info { background: var(--audio-btn-bg); border: 1px solid var(--audio-btn-border); color: var(--audio-btn-color); box-shadow: var(--audio-btn-shadow); }
     .wal-bottom-info:hover,
-    .wal-bottom-info:focus-visible,
-    .wal-bottom-info.is-hovered {
+    .wal-bottom-info:focus-visible {
       opacity: 1;
       transform: translateY(-2px);
     }
@@ -4779,16 +4778,6 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
       }
 
       if (bottomInfo) {
-        window.addEventListener('mousemove', (e) => {
-          const distFromLeft = e.clientX;
-          const distFromBottom = window.innerHeight - e.clientY;
-          if (distFromLeft <= 180 && distFromBottom <= 100) {
-            bottomInfo.classList.add('is-hovered');
-          } else {
-            bottomInfo.classList.remove('is-hovered');
-          }
-        }, { passive: true });
-
         bottomInfo.addEventListener('click', (e) => {
           e.preventDefault();
           openCopyrightModal();
