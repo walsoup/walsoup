@@ -212,10 +212,9 @@ class TestProfileAssets(unittest.TestCase):
             content = f.read()
         self.assertIn("<image", content, "header.svg missing sprite <image> element")
         self.assertIn("data:image/png;base64,", content, "header.svg missing embedded base64 sprite")
-        self.assertIn("@keyframes susie-bob", content, "header.svg missing @keyframes susie-bob animation")
-        self.assertIn(".susie-idle", content, "header.svg missing .susie-idle class")
-        match = re.search(r'<[^>]+class="[^"]*\bsusie-idle\b[^"]*"[^>]+transform="[^"]+"', content)
-        self.assertIsNone(match, "header.svg has conflicting transform on .susie-idle element")
+        # Susie is a single static image now: no bobbing, no frame cycling
+        self.assertNotIn("susie-bob", content, "header.svg susie should not bob anymore")
+        self.assertNotIn("susie-f0", content, "header.svg susie should be one static image, not a 4-frame sprite")
 
     def test_footer_susie_cameo(self):
         """Verify Susie plush cameo in footer.svg beside soup quote."""
