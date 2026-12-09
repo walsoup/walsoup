@@ -30,7 +30,7 @@
     .pixelated { image-rendering: pixelated; image-rendering: -moz-crisp-edges; image-rendering: crisp-edges; }
     .drift { animation: drift 26s linear infinite; }
     @keyframes drift { from { transform: translate(0px, 0px); } to { transform: translate(-256px, -256px); } }
-    @keyframes susie-g0 { 0% { opacity: 1; } 0.6657% { opacity: 1; } 0.6667% { opacity: 0; } 5.3323% { opacity: 0; } 5.3333% { opacity: 1; } 100% { opacity: 1; } }
+    @keyframes susie-g0 { 0% { opacity: 1; } 0.6657% { opacity: 1; } 0.6667% { opacity: 0; } 100% { opacity: 0; } }
     .susie-g0 { animation: susie-g0 30s linear infinite; }
     @keyframes susie-g1 { 0% { opacity: 0; } 0.6657% { opacity: 0; } 0.6667% { opacity: 1; } 0.999% { opacity: 1; } 1% { opacity: 0; } 100% { opacity: 0; } }
     .susie-g1 { animation: susie-g1 30s linear infinite; opacity: 0; }
@@ -58,14 +58,14 @@
     .susie-g12 { animation: susie-g12 30s linear infinite; opacity: 0; }
     @keyframes susie-g13 { 0% { opacity: 0; } 4.6657% { opacity: 0; } 4.6667% { opacity: 1; } 4.999% { opacity: 1; } 5% { opacity: 0; } 100% { opacity: 0; } }
     .susie-g13 { animation: susie-g13 30s linear infinite; opacity: 0; }
-    @keyframes susie-g14 { 0% { opacity: 0; } 4.999% { opacity: 0; } 5% { opacity: 1; } 5.3323% { opacity: 1; } 5.3333% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes susie-g14 { 0% { opacity: 0; } 4.999% { opacity: 0; } 5% { opacity: 1; } 100% { opacity: 1; } }
     .susie-g14 { animation: susie-g14 30s linear infinite; opacity: 0; }
     @keyframes plush-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
     .plush-cameo { animation: plush-breathe 3.5s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) {
       .drift, .plush-cameo, .susie-g0, .susie-g1, .susie-g2, .susie-g3, .susie-g4, .susie-g5, .susie-g6, .susie-g7, .susie-g8, .susie-g9, .susie-g10, .susie-g11, .susie-g12, .susie-g13, .susie-g14 { animation: none !important; }
-      .susie-g0 { opacity: 1 !important; }
-      .susie-g1, .susie-g2, .susie-g3, .susie-g4, .susie-g5, .susie-g6, .susie-g7, .susie-g8, .susie-g9, .susie-g10, .susie-g11, .susie-g12, .susie-g13, .susie-g14 { opacity: 0 !important; }
+      .susie-g14 { opacity: 1 !important; }
+      .susie-g0, .susie-g1, .susie-g2, .susie-g3, .susie-g4, .susie-g5, .susie-g6, .susie-g7, .susie-g8, .susie-g9, .susie-g10, .susie-g11, .susie-g12, .susie-g13 { opacity: 0 !important; }
     }
     </style>
   </defs>
