@@ -141,16 +141,24 @@ class TestProfileAssets(unittest.TestCase):
 
         # Verify categorization of projects
         building_section = readme.split("sec-tcp.svg")[1].split("sec-hf.svg")[0]
+        self.assertIn("walsoup/Serifu", building_section, "serifu should be in building section")
         self.assertIn("walsoup/ditto", building_section, "ditto should be in building section")
+        self.assertIn("walsoup/easypan", building_section, "easypan should be in building section")
         self.assertIn("walsoup/gemwallet", building_section, "gemwallet should be in building section")
-        self.assertIn("walsoup/bitnet", building_section, "bitnet should be in building section")
+        self.assertLess(building_section.index("walsoup/Serifu"), building_section.index("walsoup/ditto"),
+                        "serifu should be listed first")
+        self.assertNotIn("walsoup/bitnet", building_section, "bitnet is gone and should not be listed")
+        self.assertNotIn("walsoup/intel-arc-llm", building_section, "intel-arc-llm is private and should not be listed")
 
         hf_section = readme.split("sec-hf.svg")[1].split("sec-udp.svg")[0]
         self.assertIn("chess-qwen35-4b-GGUF", hf_section, "chess model should be in hf section")
+        self.assertIn("datasets/walsoup/chess-sft-reasoning", hf_section, "chess sft dataset should be its own entry")
 
         smaller_section = readme.split("sec-udp.svg")[1].split("sec-eth0.svg")[0]
-        self.assertIn("walsoup/tether-compass", smaller_section, "tether-compass should be in smaller section")
-        self.assertIn("walsoup/DirectMoutamadris", smaller_section, "direct-moutamadris should be in smaller section")
+        self.assertIn("walsoup/discord-mcp", smaller_section, "discord-mcp should be in smaller section")
+        self.assertIn("walsoup/teardown", smaller_section, "teardown should be in smaller section")
+        self.assertNotIn("walsoup/tether-compass", smaller_section, "tether-compass is private and should not be listed")
+        self.assertNotIn("walsoup/DirectMoutamadris", smaller_section, "DirectMoutamadris is private and should not be listed")
 
         stack_section = readme.split("sec-eth0.svg")[1]
         self.assertIn("eth0: flags=4163<UP,BROADCAST,RUNNING>", stack_section, "stack section should use an ifconfig block")
