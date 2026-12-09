@@ -212,9 +212,10 @@ class TestProfileAssets(unittest.TestCase):
             content = f.read()
         self.assertIn("<image", content, "header.svg missing sprite <image> element")
         self.assertIn("data:image/png;base64,", content, "header.svg missing embedded base64 sprite")
-        # Susie is a single static image now: no bobbing, no frame cycling
+        # Susie animates via GIF frame cycling, but does not bob
         self.assertNotIn("susie-bob", content, "header.svg susie should not bob anymore")
-        self.assertNotIn("susie-f0", content, "header.svg susie should be one static image, not a 4-frame sprite")
+        self.assertIn("@keyframes susie-g0", content, "header.svg susie missing frame-cycle animation")
+        self.assertIn("susie-g14", content, "header.svg susie missing later GIF frames")
 
     def test_footer_susie_cameo(self):
         """Verify Susie plush cameo in footer.svg beside soup quote."""
