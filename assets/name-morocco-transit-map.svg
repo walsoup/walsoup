@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 167 22" width="167" height="22" role="img" aria-label="morocco-transit-map">
+  <style>
+    .n { font: 700 16px ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f4e3e8; letter-spacing: -0.25px; }
+    @media (prefers-color-scheme: light) {
+      .n { fill: #1f0f14; }
+    }
+  </style>
+  <text class="n" x="3" y="17" textLength="161" lengthAdjust="spacingAndGlyphs">morocco-transit-map</text>
+</svg>

@@ -31,37 +31,37 @@ away from the keyboard: cats (i photograph them and collect cat facts), doodling
 <thead><tr><th align="left">project</th><th align="left">what it does</th><th align="left">stack</th></tr></thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/walsoup/Serifu"><img src="./assets/icon-serifu.png" width="16" height="16" alt="" align="absmiddle">&nbsp;<strong>serifu</strong></a></td>
+<td><a href="https://github.com/walsoup/Serifu"><img src="./assets/icon-serifu.png" width="16" height="16" alt="" align="absmiddle">&nbsp;<img src="./assets/name-serifu.svg" alt="serifu" align="absmiddle"></a></td>
 <td>translates manga, manhua and manhwa in place on android.</td>
 <td><code>kotlin</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/walsoup/ditto"><img src="./assets/icon-ditto.png" width="16" height="16" alt="" align="absmiddle">&nbsp;<strong>ditto</strong></a></td>
+<td><a href="https://github.com/walsoup/ditto"><img src="./assets/icon-ditto.png" width="16" height="16" alt="" align="absmiddle">&nbsp;<img src="./assets/name-ditto.svg" alt="ditto" align="absmiddle"></a></td>
 <td>record a voice note on android and it lands in whatever chat you're in. typing on glass sucks.</td>
 <td><code>kotlin</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/walsoup/easypan"><img src="./assets/icon-easypan.png" width="16" height="16" alt="" align="absmiddle">&nbsp;<strong>easypan</strong></a></td>
+<td><a href="https://github.com/walsoup/easypan"><img src="./assets/icon-easypan.png" width="16" height="16" alt="" align="absmiddle">&nbsp;<img src="./assets/name-easypan.svg" alt="easypan" align="absmiddle"></a></td>
 <td>share your computer's internet over bluetooth on android, no root. vpnservice app + rfcomm daemon for linux/windows.</td>
 <td><code>kotlin</code> · <code>python</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/walsoup/gemwallet"><strong>gemwallet</strong></a></td>
+<td><a href="https://github.com/walsoup/gemwallet"><img src="./assets/name-gemwallet.svg" alt="gemwallet" align="absmiddle"></a></td>
 <td>finance tracker for android. encrypted local db, no telemetry, works offline. optional api if you want sync.</td>
 <td><code>kotlin</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/walsoup/agent-base"><strong>agent-base</strong></a></td>
+<td><a href="https://github.com/walsoup/agent-base"><img src="./assets/name-agent-base.svg" alt="agent-base" align="absmiddle"></a></td>
 <td>a small agent loop with streaming, reasoning logs and human approval.</td>
 <td><code>ts</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/walsoup/f680-repeater"><strong>f680-repeater</strong></a></td>
+<td><a href="https://github.com/walsoup/f680-repeater"><img src="./assets/name-f680-repeater.svg" alt="f680-repeater" align="absmiddle"></a></td>
 <td>turns a zte zxhn f680 router into a routed wi-fi repeater. scripts, payloads and reverse-engineering notes.</td>
 <td><code>networking</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/walsoup/bobby-bot"><img src="./assets/icon-bobby-bot.png" width="16" height="16" alt="" align="absmiddle">&nbsp;<strong>bobby-bot</strong></a></td>
+<td><a href="https://github.com/walsoup/bobby-bot"><img src="./assets/icon-bobby-bot.png" width="16" height="16" alt="" align="absmiddle">&nbsp;<img src="./assets/name-bobby-bot.svg" alt="bobby-bot" align="absmiddle"></a></td>
 <td>a discord bot for moderation and chat, with an ai companion and a cat mascot.</td>
 <td><code>discord</code></td>
 </tr>
@@ -78,22 +78,22 @@ away from the keyboard: cats (i photograph them and collect cat facts), doodling
 <thead><tr><th align="left">model / dataset</th><th align="left">what it is</th><th align="left">notes</th></tr></thead>
 <tbody>
 <tr>
-<td><a href="https://huggingface.co/datasets/walsoup/chess-sft-reasoning"><strong>chess-sft-reasoning</strong></a></td>
+<td><a href="https://huggingface.co/datasets/walsoup/chess-sft-reasoning"><img src="./assets/name-chess-sft-reasoning.svg" alt="chess-sft-reasoning" align="absmiddle"></a></td>
 <td>11k chess reasoning sft rows. probably the most useful thing here.</td>
 <td><code>dataset</code> · <code>sft</code></td>
 </tr>
 <tr>
-<td><a href="https://huggingface.co/walsoup/chess-qwen35-4b-GGUF"><strong>chess-qwen35-4b-rl</strong></a></td>
+<td><a href="https://huggingface.co/walsoup/chess-qwen35-4b-GGUF"><img src="./assets/name-chess-qwen35-4b-rl.svg" alt="chess-qwen35-4b-rl" align="absmiddle"></a></td>
 <td>rl-trained chess reasoning models (4b + gguf).</td>
 <td><code>rl</code></td>
 </tr>
 <tr>
-<td><a href="https://huggingface.co/walsoup/smollm2-135m-chess-sanity"><strong>smollm2-135m-chess-sanity</strong></a></td>
+<td><a href="https://huggingface.co/walsoup/smollm2-135m-chess-sanity"><img src="./assets/name-smollm2-135m-chess-sanity.svg" alt="smollm2-135m-chess-sanity" align="absmiddle"></a></td>
 <td>tiny 135m chess sanity-check run, sft'd on chess-sft-reasoning.</td>
 <td><code>0.1b</code> · <code>sft</code></td>
 </tr>
 <tr>
-<td><a href="https://huggingface.co/walsoup/Qwen3.5-4B-Anon-Reasoning-v2"><strong>anon-reasoning</strong></a></td>
+<td><a href="https://huggingface.co/walsoup/Qwen3.5-4B-Anon-Reasoning-v2"><img src="./assets/name-anon-reasoning.svg" alt="anon-reasoning" align="absmiddle"></a></td>
 <td>qwen3.5-4b &amp; <a href="https://huggingface.co/walsoup/Gemma-4-E2B-it-Anon-Reasoning">gemma-4-e2b</a> reasoning tunes + <a href="https://huggingface.co/walsoup/anon-reasoning-v5">datasets</a>.</td>
 <td><code>sft</code> · <code>40k+ rows</code></td>
 </tr>
@@ -106,39 +106,39 @@ away from the keyboard: cats (i photograph them and collect cat facts), doodling
 <thead><tr><th align="left">project</th><th align="left">what it does</th></tr></thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/walsoup/teardown"><strong>teardown</strong></a></td>
+<td><a href="https://github.com/walsoup/teardown"><img src="./assets/name-teardown.svg" alt="teardown" align="absmiddle"></a></td>
 <td>turn a repair or disassembly video into a step-by-step visual repair guide.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/walsoup/orbiter-movement-intelligence"><strong>orbiter-movement-intelligence</strong></a></td>
+<td><a href="https://github.com/walsoup/orbiter-movement-intelligence"><img src="./assets/name-orbiter-movement-intelligence.svg" alt="orbiter-movement-intelligence" align="absmiddle"></a></td>
 <td>movement analysis for astronaut exercise: browser pose tracking + optional cloud ai review.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/walsoup/morocco-transit-map"><strong>morocco-transit-map</strong></a></td>
+<td><a href="https://github.com/walsoup/morocco-transit-map"><img src="./assets/name-morocco-transit-map.svg" alt="morocco-transit-map" align="absmiddle"></a></td>
 <td>open-source public transit map and data pipeline for morocco.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/walsoup/antigravity-proxy-rust"><strong>antigravity-proxy-rust</strong></a></td>
+<td><a href="https://github.com/walsoup/antigravity-proxy-rust"><img src="./assets/name-antigravity-proxy-rust.svg" alt="antigravity-proxy-rust" align="absmiddle"></a></td>
 <td>use google models with any openai/anthropic-compatible client.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/walsoup/throttlestop-hp-linux"><strong>throttlestop-hp-linux</strong></a></td>
+<td><a href="https://github.com/walsoup/throttlestop-hp-linux"><img src="./assets/name-throttlestop-hp-linux.svg" alt="throttlestop-hp-linux" align="absmiddle"></a></td>
 <td>universal throttlestop for linux: power limits, speed shift, fan ec control and telemetry on hp laptops.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/walsoup/clawbackmd"><strong>clawbackmd</strong></a></td>
+<td><a href="https://github.com/walsoup/clawbackmd"><img src="./assets/name-clawbackmd.svg" alt="clawbackmd" align="absmiddle"></a></td>
 <td>draft insurance denial appeals locally with gemma.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/walsoup/discord-architect"><strong>discord-architect</strong></a></td>
+<td><a href="https://github.com/walsoup/discord-architect"><img src="./assets/name-discord-architect.svg" alt="discord-architect" align="absmiddle"></a></td>
 <td>local web ui that plans discord server changes and applies them dry-run or live.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/walsoup/discord-mcp"><strong>discord-mcp</strong></a></td>
+<td><a href="https://github.com/walsoup/discord-mcp"><img src="./assets/name-discord-mcp.svg" alt="discord-mcp" align="absmiddle"></a></td>
 <td>an mcp server so an ai can read and talk in discord.</td>
 </tr>
 <tr>
-<td><a href="https://github.com/walsoup/paste-sloth"><strong>paste-sloth</strong></a></td>
+<td><a href="https://github.com/walsoup/paste-sloth"><img src="./assets/name-paste-sloth.svg" alt="paste-sloth" align="absmiddle"></a></td>
 <td>ctrl+space+v pastes reformatted clipboard text.</td>
 </tr>
 </tbody>
@@ -162,9 +162,6 @@ these update over the network whenever github renders the page.
 <a href="https://github.com/walsoup"><img height="170" alt="github stats" src="https://github-readme-stats-seven-blue-82.vercel.app/api?username=walsoup&show_icons=true&disable_animations=true&rank_icon=github&count_private=true&bg_color=1f0f14&title_color=e0526a&text_color=f4e3e8&icon_color=e0526a&border_color=54313e&hide_border=false"></a>
 <a href="https://github.com/walsoup"><img height="170" alt="top languages" src="https://github-readme-stats-seven-blue-82.vercel.app/api/top-langs/?username=walsoup&layout=compact&disable_animations=true&hide_progress=false&langs_count=8&bg_color=1f0f14&title_color=e0526a&text_color=f4e3e8&icon_color=e0526a&border_color=54313e&hide_border=false"></a>
 
-<br>
-
-<a href="https://github.com/walsoup"><img alt="commit activity" src="https://github-readme-activity-graph.vercel.app/graph?username=walsoup&bg_color=1f0f14&color=f4e3e8&line=e0526a&point=e0526a&area=true&hide_border=false"></a>
 
 </div>
 
