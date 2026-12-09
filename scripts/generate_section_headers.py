@@ -22,7 +22,7 @@ SECTIONS = [
     ("icmp",  "icmp://",  "numbers"),
 ]
 
-TEMPLATE = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 34" width="860" height="34">
+TEMPLATE = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 44" width="860" height="44">
   <defs>
     <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#e0526a" stop-opacity="0.55"/>
@@ -31,16 +31,16 @@ TEMPLATE = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 34" width
     </linearGradient>
   </defs>
   <style>
-    .uri  {{ font: 700 15.5px 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
+    .uri  {{ font: 700 19px 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
     .host {{ fill: #f4e3e8; }}
     @media (prefers-color-scheme: light) {{
       .host {{ fill: #1f0f14; }}
     }}
   </style>
-  <polygon points="6,11 12,17 6,23 0,17" fill="#e0526a"/>
-  <rect x="5" y="16" width="2" height="2" fill="#67e8f9"/>
-  <text x="22" y="22" class="uri"><tspan fill="#e0526a">{scheme}</tspan><tspan class="host">{name}</tspan></text>
-  <line x1="{x1:.0f}" y1="17" x2="846" y2="17" stroke="url(#rule)" stroke-width="1"/>
+  <polygon points="8,14 16,22 8,30 0,22" fill="#e0526a"/>
+  <rect x="7" y="21" width="2" height="2" fill="#67e8f9"/>
+  <text x="28" y="28" class="uri"><tspan fill="#e0526a">{scheme}</tspan><tspan class="host">{name}</tspan></text>
+  <line x1="{x1:.0f}" y1="22" x2="846" y2="22" stroke="url(#rule)" stroke-width="1"/>
 </svg>
 """
 
@@ -48,7 +48,7 @@ out = Path("assets")
 out.mkdir(exist_ok=True)
 
 for key, scheme, name in SECTIONS:
-    x1 = 22 + len(scheme + name) * 10.2 + 14
+    x1 = 28 + len(scheme + name) * 12.0 + 14
     svg = TEMPLATE.format(
         scheme=html.escape(scheme),
         name=html.escape(name),

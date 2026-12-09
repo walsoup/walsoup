@@ -15,7 +15,7 @@
 
 <br>
 
-<p><img alt="whois://walsoup" src="./assets/sec-whois.svg" width="100%"></p>
+<p><a href="https://github.com/walsoup"><img alt="whois://walsoup" src="./assets/sec-whois.svg" width="100%"></a></p>
 
 <a href="https://github.com/walsoup"><img align="right" alt="Susie's Idea text card" src="https://media0.giphy.com/media/LaZxW2zqktmReNNiFY/giphy.gif" height="105"></a>
 
@@ -25,7 +25,7 @@ away from the keyboard: cats (i photograph them and collect cat facts), doodling
 
 <br clear="right">
 
-<p><img alt="tcp://building" src="./assets/sec-tcp.svg" width="100%"></p>
+<p><a href="https://github.com/walsoup"><img alt="tcp://building" src="./assets/sec-tcp.svg" width="100%"></a></p>
 
 <table>
 <thead><tr><th align="left">project</th><th align="left">what it does</th><th align="left">stack</th></tr></thead>
@@ -72,7 +72,7 @@ away from the keyboard: cats (i photograph them and collect cat facts), doodling
 <a href="https://github.com/walsoup"><img alt="Kris and Susie in a rotoscoped Deltarune walk meme" src="https://static.klipy.com/ii/4e7bea9f7a3371424e6c16ebc93252fe/71/b0/XMVEh1UvO6m2iP.gif" width="210"></a>
 </div>
 
-<p><img alt="hf://walsoup" src="./assets/sec-hf.svg" width="100%"></p>
+<p><a href="https://github.com/walsoup"><img alt="hf://walsoup" src="./assets/sec-hf.svg" width="100%"></a></p>
 
 <table>
 <thead><tr><th align="left">model / dataset</th><th align="left">what it is</th><th align="left">notes</th></tr></thead>
@@ -100,7 +100,7 @@ away from the keyboard: cats (i photograph them and collect cat facts), doodling
 </tbody>
 </table>
 
-<p><img alt="udp://smaller-stuff" src="./assets/sec-udp.svg" width="100%"></p>
+<p><a href="https://github.com/walsoup"><img alt="udp://smaller-stuff" src="./assets/sec-udp.svg" width="100%"></a></p>
 
 <table>
 <thead><tr><th align="left">project</th><th align="left">what it does</th></tr></thead>
@@ -144,7 +144,7 @@ away from the keyboard: cats (i photograph them and collect cat facts), doodling
 </tbody>
 </table>
 
-<p><img alt="eth0://stack" src="./assets/sec-eth0.svg" width="100%"></p>
+<p><a href="https://github.com/walsoup"><img alt="eth0://stack" src="./assets/sec-eth0.svg" width="100%"></a></p>
 
 ```text
 eth0: flags=4163<UP,BROADCAST,RUNNING>  mtu 1500
@@ -153,7 +153,7 @@ eth0: flags=4163<UP,BROADCAST,RUNNING>  mtu 1500
     focus   offline protocols · audio dsp · agentic tooling · mobile ux · sft/rl
 ```
 
-<p><img alt="icmp://numbers" src="./assets/sec-icmp.svg" width="100%"></p>
+<p><a href="https://github.com/walsoup"><img alt="icmp://numbers" src="./assets/sec-icmp.svg" width="100%"></a></p>
 
 these update over the network whenever github renders the page.
 
