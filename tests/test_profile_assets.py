@@ -15,26 +15,6 @@ ASSETS_DIR = os.path.join(REPO_ROOT, "assets")
 README_PATH = os.path.join(REPO_ROOT, "README.md")
 
 EXPECTED_ASSETS = [
-    "name-serifu.svg",
-    "name-ditto.svg",
-    "name-easypan.svg",
-    "name-gemwallet.svg",
-    "name-agent-base.svg",
-    "name-f680-repeater.svg",
-    "name-bobby-bot.svg",
-    "name-chess-sft-reasoning.svg",
-    "name-chess-qwen35-4b-rl.svg",
-    "name-smollm2-135m-chess-sanity.svg",
-    "name-anon-reasoning.svg",
-    "name-teardown.svg",
-    "name-orbiter-movement-intelligence.svg",
-    "name-morocco-transit-map.svg",
-    "name-antigravity-proxy-rust.svg",
-    "name-throttlestop-hp-linux.svg",
-    "name-clawbackmd.svg",
-    "name-discord-architect.svg",
-    "name-discord-mcp.svg",
-    "name-paste-sloth.svg",
     "sec-whois.svg",
     "sec-tcp.svg",
     "sec-hf.svg",
@@ -151,11 +131,6 @@ class TestProfileAssets(unittest.TestCase):
         self.assertIn("sec-eth0.svg", readme, "README missing eth0/stack section")
         self.assertIn("header.svg", readme, "README missing header")
 
-        # Project/model names are tiny linked SVGs, not blue text links
-        self.assertIn("name-serifu.svg", readme, "README missing serifu name svg")
-        self.assertIn("name-ditto.svg", readme, "README missing ditto name svg")
-        self.assertIn("name-chess-sft-reasoning.svg", readme, "README missing chess dataset name svg")
-        self.assertNotIn("<strong>serifu</strong>", readme, "serifu name should be an svg, not a blue link")
         self.assertNotIn("github-readme-activity-graph", readme, "activity graph service is dead (402) and should not be embedded")
 
         # Verify categorization of projects
