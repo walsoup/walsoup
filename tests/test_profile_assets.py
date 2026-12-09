@@ -15,6 +15,12 @@ ASSETS_DIR = os.path.join(REPO_ROOT, "assets")
 README_PATH = os.path.join(REPO_ROOT, "README.md")
 
 EXPECTED_ASSETS = [
+    "sec-whois.svg",
+    "sec-tcp.svg",
+    "sec-hf.svg",
+    "sec-udp.svg",
+    "sec-eth0.svg",
+    "sec-icmp.svg",
     "pill-website.svg",
     "pill-email.svg",
     "pill-fsr.svg",
@@ -107,7 +113,7 @@ class TestProfileAssets(unittest.TestCase):
 
         # Verify images
         img_srcs = re.findall(r'<img[^>]+src="([^">]+)"', readme)
-        self.assertGreaterEqual(len(img_srcs), 15, f"Too few images in README: {len(img_srcs)}")
+        self.assertGreaterEqual(len(img_srcs), 8, f"Too few images in README: {len(img_srcs)}")
         for src in img_srcs:
             if src.startswith("./assets/") or src.startswith("assets/"):
                 clean_path = src.lstrip("./")
@@ -125,27 +131,35 @@ class TestProfileAssets(unittest.TestCase):
         for href in links:
             self.assertTrue(href.startswith("https://") or href.startswith("mailto:"), f"Invalid link: {href}")
 
-        # Verify key sections
-        self.assertIn("h-about.svg", readme, "README missing about section")
-        self.assertIn("h-building.svg", readme, "README missing what i'm building section")
-        self.assertIn("h-working-on.svg", readme, "README missing what i'm working on section")
-        self.assertIn("h-smaller.svg", readme, "README missing smaller stuff section")
-        self.assertIn("h-stack.svg", readme, "README missing stack section")
-        self.assertIn("footer.svg", readme, "README missing footer")
+        # Verify protocol section headers
+        self.assertIn("sec-whois.svg", readme, "README missing whois section")
+        self.assertIn("sec-tcp.svg", readme, "README missing tcp/building section")
+        self.assertIn("sec-hf.svg", readme, "README missing hf section")
+        self.assertIn("sec-udp.svg", readme, "README missing udp/smaller-stuff section")
+        self.assertIn("sec-eth0.svg", readme, "README missing eth0/stack section")
+        self.assertIn("header.svg", readme, "README missing header")
 
         # Verify categorization of projects
-        building_section = readme.split("h-building.svg")[1].split("h-working-on.svg")[0]
-        self.assertIn("card-ditto.svg", building_section, "ditto should be in building section")
-        self.assertIn("card-fichegen.svg", building_section, "fichegen should be in building section")
+        building_section = readme.split("sec-tcp.svg")[1].split("sec-hf.svg")[0]
+        self.assertIn("walsoup/ditto", building_section, "ditto should be in building section")
+        self.assertIn("walsoup/gemwallet", building_section, "gemwallet should be in building section")
+        self.assertIn("walsoup/bitnet", building_section, "bitnet should be in building section")
 
-        working_on_section = readme.split("h-working-on.svg")[1].split("h-smaller.svg")[0]
-        self.assertIn("card-gemwallet.svg", working_on_section, "gemwallet should be in working-on section")
-        self.assertIn("card-bitnet.svg", working_on_section, "bitnet should be in working-on section")
-        self.assertIn("card-agent-base.svg", working_on_section, "agent-base should be in working-on section")
+        hf_section = readme.split("sec-hf.svg")[1].split("sec-udp.svg")[0]
+        self.assertIn("chess-qwen35-4b-GGUF", hf_section, "chess model should be in hf section")
 
-        smaller_section = readme.split("h-smaller.svg")[1].split("h-stack.svg")[0]
-        self.assertIn("card-tether-compass.svg", smaller_section, "tether-compass should be in smaller section")
-        self.assertIn("card-direct-moutamadris.svg", smaller_section, "direct-moutamadris should be in smaller section")
+        smaller_section = readme.split("sec-udp.svg")[1].split("sec-eth0.svg")[0]
+        self.assertIn("walsoup/tether-compass", smaller_section, "tether-compass should be in smaller section")
+        self.assertIn("walsoup/DirectMoutamadris", smaller_section, "direct-moutamadris should be in smaller section")
+
+        stack_section = readme.split("sec-eth0.svg")[1]
+        self.assertIn("eth0: flags=4163<UP,BROADCAST,RUNNING>", stack_section, "stack section should use an ifconfig block")
+        self.assertIn("kotlin", stack_section, "stack section missing languages")
+
+    def test_readme_has_no_shields_badges(self):
+        with open(README_PATH, "r", encoding="utf-8") as f:
+            readme = f.read()
+        self.assertNotIn("img.shields.io", readme, "README still contains a Shields.io badge")
 
     def test_camo_proxy_embedded_images(self):
         """Verify embedded sprites use valid data URIs and zero external network fetches."""

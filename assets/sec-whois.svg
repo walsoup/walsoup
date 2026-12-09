@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 34" width="860" height="34">
+  <defs>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e0526a" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#54313e" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#54313e" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .uri  { font: 700 15.5px 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .meta { font: 400 11.5px 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8f6374; }
+    .host { fill: #f4e3e8; }
+    @media (prefers-color-scheme: light) {
+      .host { fill: #1f0f14; }
+      .meta { fill: #7a5262; }
+    }
+  </style>
+  <polygon points="6,11 12,17 6,23 0,17" fill="#e0526a"/>
+  <rect x="5" y="16" width="2" height="2" fill="#67e8f9"/>
+  <text x="22" y="22" class="uri"><tspan fill="#e0526a">whois://</tspan><tspan class="host">walsoup</tspan></text>
+  <line x1="189" y1="17" x2="738" y2="17" stroke="url(#rule)" stroke-width="1"/>
+  <text x="856" y="21" text-anchor="end" class="meta">200 OK · rabat</text>
+</svg>
