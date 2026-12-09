@@ -79,7 +79,7 @@ away from the keyboard: cats (i photograph them and collect cat facts), doodling
 <tbody>
 <tr>
 <td><a href="https://huggingface.co/datasets/walsoup/chess-sft-reasoning"><strong>chess-sft-reasoning</strong></a></td>
-<td>11k chess reasoning sft rows. probably the most useful thing here.</td>
+<td>11k chess sft reasoning traces from deepseek-v4.1-flash-1017, given verified stockfish multipv depth-12 lines and python-chess hanging-piece / check / capture annotations; filtered for completeness, 95–460 words, zero engine meta-leaks, exact best-move agreement.</td>
 <td><code>dataset</code> · <code>sft</code></td>
 </tr>
 <tr>
