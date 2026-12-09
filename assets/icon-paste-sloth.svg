@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="paste-sloth">
+  <style>
+    .s { fill: none; stroke: #e0526a; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .a { fill: #67e8f9; }
+    @media (prefers-color-scheme: light) {
+      .s { stroke: #c24560; }
+      .a { fill: #0e7490; }
+    }
+  </style>
+  <rect class="s" x="3.5" y="2.5" width="9" height="12" rx="1.5"/>
+  <rect class="s" x="6" y="1.5" width="4" height="2.5" rx="1"/>
+  <path class="s" d="M5.5 7h5M5.5 9.5h5M5.5 12h3"/>
+  <circle class="a" cx="12.5" cy="12.5" r="1"/>
+</svg>
