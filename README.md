@@ -31,29 +31,29 @@ away from the keyboard: cats (i photograph them and collect cat facts), doodling
 <thead><tr><th align="left">project</th><th align="left">what it does</th><th align="left">stack</th></tr></thead>
 <tbody>
 <tr>
-<td><a href="https://github.com/walsoup/Serifu"><img src="./assets/icon-serifu.png" width="16" height="16" alt="" align="middle">&nbsp;<strong>serifu</strong></a></td>
+<td><a href="https://github.com/walsoup/Serifu"><img src="./assets/icon-serifu.png" width="16" height="16" alt="" align="absmiddle">&nbsp;<strong>serifu</strong></a></td>
 <td>translates manga, manhua and manhwa in place on android.</td>
-<td><code>kotlin</code> · <em>darling</em></td>
+<td><code>kotlin</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/walsoup/ditto"><img src="./assets/icon-ditto.png" width="16" height="16" alt="" align="middle">&nbsp;<strong>ditto</strong></a></td>
+<td><a href="https://github.com/walsoup/ditto"><img src="./assets/icon-ditto.png" width="16" height="16" alt="" align="absmiddle">&nbsp;<strong>ditto</strong></a></td>
 <td>record a voice note on android and it lands in whatever chat you're in. typing on glass sucks.</td>
-<td><code>kotlin</code> · <em>out of alpha</em></td>
+<td><code>kotlin</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/walsoup/easypan"><img src="./assets/icon-easypan.png" width="16" height="16" alt="" align="middle">&nbsp;<strong>easypan</strong></a></td>
+<td><a href="https://github.com/walsoup/easypan"><img src="./assets/icon-easypan.png" width="16" height="16" alt="" align="absmiddle">&nbsp;<strong>easypan</strong></a></td>
 <td>share your computer's internet over bluetooth on android, no root. vpnservice app + rfcomm daemon for linux/windows.</td>
 <td><code>kotlin</code> · <code>python</code></td>
 </tr>
 <tr>
 <td><a href="https://github.com/walsoup/gemwallet"><strong>gemwallet</strong></a></td>
 <td>finance tracker for android. encrypted local db, no telemetry, works offline. optional api if you want sync.</td>
-<td><code>kotlin</code> · <em>almost done</em></td>
+<td><code>kotlin</code></td>
 </tr>
 <tr>
 <td><a href="https://github.com/walsoup/agent-base"><strong>agent-base</strong></a></td>
 <td>a small agent loop with streaming, reasoning logs and human approval.</td>
-<td><code>ts</code> · <em>shipping</em></td>
+<td><code>ts</code></td>
 </tr>
 <tr>
 <td><a href="https://github.com/walsoup/f680-repeater"><strong>f680-repeater</strong></a></td>
@@ -61,7 +61,7 @@ away from the keyboard: cats (i photograph them and collect cat facts), doodling
 <td><code>networking</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/walsoup/bobby-bot"><img src="./assets/icon-bobby-bot.png" width="16" height="16" alt="" align="middle">&nbsp;<strong>bobby-bot</strong></a></td>
+<td><a href="https://github.com/walsoup/bobby-bot"><img src="./assets/icon-bobby-bot.png" width="16" height="16" alt="" align="absmiddle">&nbsp;<strong>bobby-bot</strong></a></td>
 <td>a discord bot for moderation and chat, with an ai companion and a cat mascot.</td>
 <td><code>discord</code></td>
 </tr>
