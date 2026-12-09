@@ -155,8 +155,6 @@ eth0: flags=4163<UP,BROADCAST,RUNNING>  mtu 1500
 
 <p><a href="https://github.com/walsoup"><img alt="icmp://numbers" src="./assets/sec-icmp.svg" width="100%"></a></p>
 
-these update over the network whenever github renders the page.
-
 <div align="center">
 
 <a href="https://github.com/walsoup"><img height="170" alt="github stats" src="https://github-readme-stats-seven-blue-82.vercel.app/api?username=walsoup&show_icons=true&disable_animations=true&rank_icon=github&count_private=true&bg_color=1f0f14&title_color=e0526a&text_color=f4e3e8&icon_color=e0526a&border_color=54313e&hide_border=false"></a>
