@@ -155,7 +155,7 @@ class TestProfileAssets(unittest.TestCase):
         self.assertNotIn("walsoup/DirectMoutamadris", smaller_section, "DirectMoutamadris is private and should not be listed")
 
         stack_section = readme.split("sec-eth0.svg")[1]
-        self.assertIn("eth0: flags=4163<UP,BROADCAST,RUNNING>", stack_section, "stack section should use an ifconfig block")
+        self.assertIn("eth0: flags=67<UP,BROADCAST,RUNNING>", stack_section, "stack section should use an ifconfig block")
         self.assertIn("kotlin", stack_section, "stack section missing languages")
 
     def test_readme_has_no_shields_badges(self):

@@ -147,7 +147,7 @@ away from the keyboard: cats (i photograph them and collect cat facts), doodling
 <p><a href="https://github.com/walsoup"><img alt="eth0://stack" src="./assets/sec-eth0.svg" width="100%"></a></p>
 
 ```text
-eth0: flags=4163<UP,BROADCAST,RUNNING>  mtu 1500
+eth0: flags=67<UP,BROADCAST,RUNNING>  mtu 1500
     lang    kotlin · python · typescript · javascript · c++ · rust
     os      android · linux · windows · macos · node.js
     focus   offline protocols · audio dsp · agentic tooling · mobile ux · sft/rl
