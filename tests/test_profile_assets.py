@@ -216,6 +216,7 @@ class TestProfileAssets(unittest.TestCase):
         self.assertNotIn("susie-bob", content, "header.svg susie should not bob anymore")
         self.assertIn("@keyframes susie-g0", content, "header.svg susie missing frame-cycle animation")
         self.assertIn("susie-g14", content, "header.svg susie missing later GIF frames")
+        self.assertIn("animation: susie-g0 30s linear infinite", content, "header.svg susie should play once per 30s cycle, not loop continuously")
 
     def test_footer_susie_cameo(self):
         """Verify Susie plush cameo in footer.svg beside soup quote."""

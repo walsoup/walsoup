@@ -30,36 +30,36 @@
     .pixelated { image-rendering: pixelated; image-rendering: -moz-crisp-edges; image-rendering: crisp-edges; }
     .drift { animation: drift 26s linear infinite; }
     @keyframes drift { from { transform: translate(0px, 0px); } to { transform: translate(-256px, -256px); } }
-    @keyframes susie-g0 { 0% { opacity: 1; } 12.49% { opacity: 1; } 12.50% { opacity: 0; } 100% { opacity: 0; } }
-    .susie-g0 { animation: susie-g0 1.6s linear infinite; }
-    @keyframes susie-g1 { 0% { opacity: 0; } 12.49% { opacity: 0; } 12.50% { opacity: 1; } 18.74% { opacity: 1; } 18.75% { opacity: 0; } 100% { opacity: 0; } }
-    .susie-g1 { animation: susie-g1 1.6s linear infinite; opacity: 0; }
-    @keyframes susie-g2 { 0% { opacity: 0; } 18.74% { opacity: 0; } 18.75% { opacity: 1; } 24.99% { opacity: 1; } 25.00% { opacity: 0; } 100% { opacity: 0; } }
-    .susie-g2 { animation: susie-g2 1.6s linear infinite; opacity: 0; }
-    @keyframes susie-g3 { 0% { opacity: 0; } 24.99% { opacity: 0; } 25.00% { opacity: 1; } 31.24% { opacity: 1; } 31.25% { opacity: 0; } 100% { opacity: 0; } }
-    .susie-g3 { animation: susie-g3 1.6s linear infinite; opacity: 0; }
-    @keyframes susie-g4 { 0% { opacity: 0; } 31.24% { opacity: 0; } 31.25% { opacity: 1; } 37.49% { opacity: 1; } 37.50% { opacity: 0; } 100% { opacity: 0; } }
-    .susie-g4 { animation: susie-g4 1.6s linear infinite; opacity: 0; }
-    @keyframes susie-g5 { 0% { opacity: 0; } 37.49% { opacity: 0; } 37.50% { opacity: 1; } 43.74% { opacity: 1; } 43.75% { opacity: 0; } 100% { opacity: 0; } }
-    .susie-g5 { animation: susie-g5 1.6s linear infinite; opacity: 0; }
-    @keyframes susie-g6 { 0% { opacity: 0; } 43.74% { opacity: 0; } 43.75% { opacity: 1; } 49.99% { opacity: 1; } 50.00% { opacity: 0; } 100% { opacity: 0; } }
-    .susie-g6 { animation: susie-g6 1.6s linear infinite; opacity: 0; }
-    @keyframes susie-g7 { 0% { opacity: 0; } 49.99% { opacity: 0; } 50.00% { opacity: 1; } 56.24% { opacity: 1; } 56.25% { opacity: 0; } 100% { opacity: 0; } }
-    .susie-g7 { animation: susie-g7 1.6s linear infinite; opacity: 0; }
-    @keyframes susie-g8 { 0% { opacity: 0; } 56.24% { opacity: 0; } 56.25% { opacity: 1; } 62.49% { opacity: 1; } 62.50% { opacity: 0; } 100% { opacity: 0; } }
-    .susie-g8 { animation: susie-g8 1.6s linear infinite; opacity: 0; }
-    @keyframes susie-g9 { 0% { opacity: 0; } 62.49% { opacity: 0; } 62.50% { opacity: 1; } 68.74% { opacity: 1; } 68.75% { opacity: 0; } 100% { opacity: 0; } }
-    .susie-g9 { animation: susie-g9 1.6s linear infinite; opacity: 0; }
-    @keyframes susie-g10 { 0% { opacity: 0; } 68.74% { opacity: 0; } 68.75% { opacity: 1; } 74.99% { opacity: 1; } 75.00% { opacity: 0; } 100% { opacity: 0; } }
-    .susie-g10 { animation: susie-g10 1.6s linear infinite; opacity: 0; }
-    @keyframes susie-g11 { 0% { opacity: 0; } 74.99% { opacity: 0; } 75.00% { opacity: 1; } 81.24% { opacity: 1; } 81.25% { opacity: 0; } 100% { opacity: 0; } }
-    .susie-g11 { animation: susie-g11 1.6s linear infinite; opacity: 0; }
-    @keyframes susie-g12 { 0% { opacity: 0; } 81.24% { opacity: 0; } 81.25% { opacity: 1; } 87.49% { opacity: 1; } 87.50% { opacity: 0; } 100% { opacity: 0; } }
-    .susie-g12 { animation: susie-g12 1.6s linear infinite; opacity: 0; }
-    @keyframes susie-g13 { 0% { opacity: 0; } 87.49% { opacity: 0; } 87.50% { opacity: 1; } 93.74% { opacity: 1; } 93.75% { opacity: 0; } 100% { opacity: 0; } }
-    .susie-g13 { animation: susie-g13 1.6s linear infinite; opacity: 0; }
-    @keyframes susie-g14 { 0% { opacity: 0; } 93.74% { opacity: 0; } 93.75% { opacity: 1; } 100% { opacity: 1; } }
-    .susie-g14 { animation: susie-g14 1.6s linear infinite; opacity: 0; }
+    @keyframes susie-g0 { 0% { opacity: 1; } 0.6657% { opacity: 1; } 0.6667% { opacity: 0; } 5.3323% { opacity: 0; } 5.3333% { opacity: 1; } 100% { opacity: 1; } }
+    .susie-g0 { animation: susie-g0 30s linear infinite; }
+    @keyframes susie-g1 { 0% { opacity: 0; } 0.6657% { opacity: 0; } 0.6667% { opacity: 1; } 0.999% { opacity: 1; } 1% { opacity: 0; } 100% { opacity: 0; } }
+    .susie-g1 { animation: susie-g1 30s linear infinite; opacity: 0; }
+    @keyframes susie-g2 { 0% { opacity: 0; } 0.999% { opacity: 0; } 1% { opacity: 1; } 1.3323% { opacity: 1; } 1.3333% { opacity: 0; } 100% { opacity: 0; } }
+    .susie-g2 { animation: susie-g2 30s linear infinite; opacity: 0; }
+    @keyframes susie-g3 { 0% { opacity: 0; } 1.3323% { opacity: 0; } 1.3333% { opacity: 1; } 1.6657% { opacity: 1; } 1.6667% { opacity: 0; } 100% { opacity: 0; } }
+    .susie-g3 { animation: susie-g3 30s linear infinite; opacity: 0; }
+    @keyframes susie-g4 { 0% { opacity: 0; } 1.6657% { opacity: 0; } 1.6667% { opacity: 1; } 1.999% { opacity: 1; } 2% { opacity: 0; } 100% { opacity: 0; } }
+    .susie-g4 { animation: susie-g4 30s linear infinite; opacity: 0; }
+    @keyframes susie-g5 { 0% { opacity: 0; } 1.999% { opacity: 0; } 2% { opacity: 1; } 2.3323% { opacity: 1; } 2.3333% { opacity: 0; } 100% { opacity: 0; } }
+    .susie-g5 { animation: susie-g5 30s linear infinite; opacity: 0; }
+    @keyframes susie-g6 { 0% { opacity: 0; } 2.3323% { opacity: 0; } 2.3333% { opacity: 1; } 2.6657% { opacity: 1; } 2.6667% { opacity: 0; } 100% { opacity: 0; } }
+    .susie-g6 { animation: susie-g6 30s linear infinite; opacity: 0; }
+    @keyframes susie-g7 { 0% { opacity: 0; } 2.6657% { opacity: 0; } 2.6667% { opacity: 1; } 2.999% { opacity: 1; } 3% { opacity: 0; } 100% { opacity: 0; } }
+    .susie-g7 { animation: susie-g7 30s linear infinite; opacity: 0; }
+    @keyframes susie-g8 { 0% { opacity: 0; } 2.999% { opacity: 0; } 3% { opacity: 1; } 3.3323% { opacity: 1; } 3.3333% { opacity: 0; } 100% { opacity: 0; } }
+    .susie-g8 { animation: susie-g8 30s linear infinite; opacity: 0; }
+    @keyframes susie-g9 { 0% { opacity: 0; } 3.3323% { opacity: 0; } 3.3333% { opacity: 1; } 3.6657% { opacity: 1; } 3.6667% { opacity: 0; } 100% { opacity: 0; } }
+    .susie-g9 { animation: susie-g9 30s linear infinite; opacity: 0; }
+    @keyframes susie-g10 { 0% { opacity: 0; } 3.6657% { opacity: 0; } 3.6667% { opacity: 1; } 3.999% { opacity: 1; } 4% { opacity: 0; } 100% { opacity: 0; } }
+    .susie-g10 { animation: susie-g10 30s linear infinite; opacity: 0; }
+    @keyframes susie-g11 { 0% { opacity: 0; } 3.999% { opacity: 0; } 4% { opacity: 1; } 4.3323% { opacity: 1; } 4.3333% { opacity: 0; } 100% { opacity: 0; } }
+    .susie-g11 { animation: susie-g11 30s linear infinite; opacity: 0; }
+    @keyframes susie-g12 { 0% { opacity: 0; } 4.3323% { opacity: 0; } 4.3333% { opacity: 1; } 4.6657% { opacity: 1; } 4.6667% { opacity: 0; } 100% { opacity: 0; } }
+    .susie-g12 { animation: susie-g12 30s linear infinite; opacity: 0; }
+    @keyframes susie-g13 { 0% { opacity: 0; } 4.6657% { opacity: 0; } 4.6667% { opacity: 1; } 4.999% { opacity: 1; } 5% { opacity: 0; } 100% { opacity: 0; } }
+    .susie-g13 { animation: susie-g13 30s linear infinite; opacity: 0; }
+    @keyframes susie-g14 { 0% { opacity: 0; } 4.999% { opacity: 0; } 5% { opacity: 1; } 5.3323% { opacity: 1; } 5.3333% { opacity: 0; } 100% { opacity: 0; } }
+    .susie-g14 { animation: susie-g14 30s linear infinite; opacity: 0; }
     @keyframes plush-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
     .plush-cameo { animation: plush-breathe 3.5s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) {
