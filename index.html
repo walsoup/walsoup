@@ -7330,17 +7330,52 @@ function __sgUnmount() {
     });
   }
 }
+let __sgPinY = -1;
+let __sgPinRaf = 0;
+let __sgPinLastChange = 0;
 function __sgPinScroll() {
   const host = document.getElementById('sg-stage-host');
-  if (!host) return;
-  const y = document.body.classList.contains('theme-banana') ? 0 : (window.scrollY || 0);
+  if (!host) return false;
+  const banana = document.body.classList.contains('theme-banana');
+  const y = banana ? 0 : (window.scrollY || 0);
+  if (y === __sgPinY) return false;
+  __sgPinY = y;
+  __sgPinLastChange = performance.now();
   host.style.setProperty('--sg-pin', y + 'px');
+  // Recollect + redraw the glass in the same frame as the pin change. The
+  // stage's own scroll handler may run before this pin update (listener
+  // order / compositor timing), which would otherwise leave the pills one
+  // scroll-delta behind the labels until the next scroll event.
+  if (!banana && __sgStage && typeof __sgStage.draw === 'function' && __sgStage.tierResolved !== 3) {
+    __sgStage.refresh();
+    __sgStage.draw();
+  }
+  return true;
 }
-window.addEventListener('scroll', __sgPinScroll, { passive: true, capture: true });
+function __sgPinLoop() {
+  __sgPinRaf = 0;
+  const changed = __sgPinScroll();
+  // Keep polling only while scrolling (plus a small grace period). rAF runs
+  // before paint with the latest scroll offset, unlike scroll events, which
+  // during compositor (wheel/touch) scrolling fire after the new offset has
+  // already been painted — pinning from scroll events alone lags the page
+  // by one frame's worth of scroll, detaching labels from their glass.
+  if (__sgStage && !document.body.classList.contains('theme-banana') &&
+      (changed || performance.now() - __sgPinLastChange < 200)) {
+    __sgPinRaf = requestAnimationFrame(__sgPinLoop);
+  }
+}
+function __sgPinStart() {
+  if (!__sgPinRaf && __sgStage && !document.body.classList.contains('theme-banana')) {
+    __sgPinRaf = requestAnimationFrame(__sgPinLoop);
+  }
+}
+window.addEventListener('scroll', () => { __sgPinScroll(); __sgPinStart(); }, { passive: true, capture: true });
 window.addEventListener('resize', __sgPinScroll);
 window.__sgSyncTheme = function(themeKey) {
   if (themeKey === 'banana') __sgUnmount(); else __sgMount();
   __sgPinScroll();
+  __sgPinStart();
 };
 const __sgNavSync = () => document.querySelectorAll('.nav-link').forEach(a => {
   if (a.classList.contains('active')) a.setAttribute('aria-selected', 'true');
