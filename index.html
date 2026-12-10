@@ -2131,12 +2131,20 @@
   body:not(.theme-banana) .sg-rockcut.rc2 { display: none; }
   body:not(.theme-banana) .sg-rockcut.rc3 { width: 66px; right: 5%; top: calc(100vh - 1.5vh - 66px); bottom: auto; }
 }
-    /* Window scroll moves only the card. Nav keeps its place for the whole scroll. */
+    /* Window scroll moves only the card. Nav keeps its place for the whole
+       scroll via sticky (compositor-driven), not a JS scroll pin: a JS pin
+       lags one frame behind compositor scrolling and detaches the labels
+       from the canvas glass mid-fling. Desktop height/top come from the
+       base rules (calc(100vh - 5rem) at top 2.5rem); mobile sticks at the
+       host's top padding. --sg-pin now only drives the rock cuts. */
     body:not(.theme-banana) .side-nav {
-      position: relative;
-      top: auto;
+      position: sticky;
+      top: 2.5rem;
       z-index: 2;
-      transform: translate3d(0, var(--sg-pin, 0px), 0);
+      transform: none;
+    }
+    @media (max-width: 767px) {
+      body:not(.theme-banana) .side-nav { top: 1rem; }
     }
     body.theme-banana .sg-rockcut { display: none; }
 
