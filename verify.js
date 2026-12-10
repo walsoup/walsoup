@@ -95,8 +95,10 @@ const scriptRegex = /<script\b[^>]*>([\s\S]*?)<\/script>/gi;
 let match;
 while ((match = scriptRegex.exec(indexContent)) !== null) {
   const code = match[1].trim();
-  // Only check script blocks that have actual inline javascript (skip external ones)
-  if (code && !match[0].includes('src=')) {
+  // Only check script blocks that have actual inline javascript (skip external ones).
+  // Inspect only the opening tag for src= — the body may contain ".src=" assignments.
+  const openingTag = match[0].slice(0, match[0].indexOf('>') + 1);
+  if (code && !/\bsrc\s*=/i.test(openingTag)) {
     rawJsBlocks.push(code);
   }
 }
@@ -186,6 +188,9 @@ class MockElement {
   setAttribute(k, v) {
     this.attributes[k] = v;
   }
+  removeAttribute(k) {
+    delete this.attributes[k];
+  }
   getAttribute(k) {
     return this.attributes[k] || null;
   }
@@ -214,7 +219,8 @@ const mockIds = [
   'wal-toggle', 'wal-text', 'wal-cursor', 'animation-indicator', 'squiggle-svg',
   'theme-hint', 'audio-toggle-btn', 'lightbox', 'lightbox-img', 'squiggle-path',
   'cat-fact', 'cat-fact-refresh', 'intro', 'bio', 'projects', 'cat', 'photos',
-  'cat-album', 'photos-album', 'cat-album-status', 'photos-album-status'
+  'cat-album', 'photos-album', 'cat-album-status', 'photos-album-status',
+  'sg-rc1', 'sg-rc2', 'sg-rc3'
 ];
 
 const mockElements = {};
@@ -366,6 +372,18 @@ const sandbox = {
     constructor() {}
     addEventListener() {}
     postMessage() {}
+  },
+  MutationObserver: class {
+    constructor(cb) { this.cb = cb; }
+    observe() {}
+    disconnect() {}
+    takeRecords() { return []; }
+  },
+  ResizeObserver: class {
+    constructor(cb) { this.cb = cb; }
+    observe() {}
+    unobserve() {}
+    disconnect() {}
   },
   localStorage: {
     getItem: () => null,
