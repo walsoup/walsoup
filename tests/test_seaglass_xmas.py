@@ -59,6 +59,16 @@ class TestSeaglassXmasTheme(unittest.TestCase):
             "rc1/rc2 must be hidden in the xmas theme (they float on the pines)",
         )
 
+    def test_garland_reaches_screen_edges(self):
+        # The garland used to cap at its 1800px natural width, leaving bare
+        # margins on wider screens. It must stretch edge to edge.
+        garland = re.search(r"#xmas-garland\s*\{([^}]*)\}", self.html)
+        self.assertIsNotNone(garland, "#xmas-garland rule not found")
+        body = garland.group(1)
+        self.assertIn("width: 100vw", body)
+        self.assertIsNone(re.search(r"max-width\s*:\s*1800px", body),
+                          "garland must not cap at its natural width")
+
     def test_pebble_frames_use_relative_positions(self):
         # Scatter must place pebbles in % of the wrap so a resize after the
         # scatter cannot strand them outside the photo frame.

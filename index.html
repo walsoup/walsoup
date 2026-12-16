@@ -2224,8 +2224,9 @@
       top: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 100%;
-      max-width: 1800px;
+      /* Full-bleed: no natural-width cap, or screens wider than the asset
+         leave bare margins where the wire should leave the frame. */
+      width: 100vw;
       height: auto;
       display: block;
       pointer-events: none;
