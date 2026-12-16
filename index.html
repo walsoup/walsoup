@@ -7,7 +7,7 @@
   <meta name="description" content="Wal's soup" />
   <meta name="author" content="Wal" />
   <meta name="keywords" content="Like... my shit" />
-  <meta name="theme-color" content="#FFF9EE" />
+  <meta name="theme-color" content="#FDFAF4" />
 
   <meta property="og:title" content="souphater.page" />
   <meta property="og:description" content="My personal website" />
@@ -94,56 +94,88 @@
       THEME: BANANA 🍌
       --------------------------------------------------------------------------
       */
-    body.theme-banana {
-      --color-bg-primary: #FFF9EE;
+    /* Refined Nordic Winter Holly (Christmas) */
+    body.theme-banana:not(.no-xmas) {
+      --color-bg-primary: #FDFAF4;
       --color-accent: #B91C1C;
       --color-accent-hover: #991B1B;
-      --color-text-main: #3E2C1E;
-      --color-text-muted: #6B5744;
-      --color-text-heading: #1E3524;
-      --color-nav-text: #3E2C1E;
+      --color-text-main: #2E3A32;
+      --color-text-muted: #55665A;
+      --color-text-heading: #173324;
+      --color-nav-text: #2E3A32;
       --color-social: #166534;
 
-      /* Warm Christmas gradients */
-      --gradient-1: #FFF9EE;
-      --gradient-2: #FFE9DC;
-      --gradient-3: #E4F1E3;
-      --gradient-4: #FBE7B2;
+      /* Clean snow/blush/sage gradient (no yellow bottom-right) */
+      --gradient-1: #FDFAF4;
+      --gradient-2: #F8ECEA;
+      --gradient-3: #EAF0EA;
+      --gradient-4: #DCE8DF;
 
-      --blob-1-color: rgba(185, 28, 28, 0.14);
-      --blob-2-color: rgba(22, 101, 52, 0.14);
-      --blob-opacity: 0.35;
+      --blob-1-color: rgba(185, 28, 28, 0.10);
+      --blob-2-color: rgba(22, 101, 52, 0.12);
+      --blob-opacity: 0.30;
 
       /* main surface */
-      --glass-bg: #FFF3D9;
-      --glass-border: transparent;
-      --glass-shadow: 0 8px 32px rgba(154, 92, 32, 0.18);
+      --glass-bg: #FFFCF7;
+      --glass-border: rgba(22, 101, 52, 0.18);
+      --glass-shadow: 0 16px 40px rgba(23, 51, 36, 0.12);
       --glass-shine: transparent;
 
-      --audio-btn-bg: #F3B94B;
-      --audio-btn-border: rgba(146, 64, 14, 0.35);
-      --audio-btn-color: #2E2013;
-      --audio-btn-shadow: 0 10px 24px rgba(180, 83, 9, 0.28);
-      --audio-btn-hover-bg: #E5A83B;
-      --squiggle-bg-color: rgba(185, 28, 28, 0.28);
+      --audio-btn-bg: #D9A441;
+      --audio-btn-border: rgba(120, 83, 15, 0.45);
+      --audio-btn-color: #1F1608;
+      --audio-btn-shadow: 0 10px 24px rgba(146, 100, 20, 0.28);
+      --audio-btn-hover-bg: #C9932B;
+      --squiggle-bg-color: rgba(185, 28, 28, 0.30);
     }
 
-    body.theme-banana .main-content-box {
+    /* Restored Original Banana (classic, no Christmas) */
+    body.theme-banana.no-xmas {
+      --color-bg-primary: #FEFBDF;
+      --color-accent: #86B910;
+      --color-accent-hover: #6A9600;
+      --color-text-main: #46483B;
+      --color-text-muted: #606253;
+      --color-text-heading: #1C1D17;
+      --color-nav-text: #46483B;
+      --color-social: #006874;
+
+      /* the good lime gradients */
+      --gradient-1: #FEFBDF;
+      --gradient-2: #F0F3A2;
+      --gradient-3: #B1F0F8;
+      --gradient-4: #E1E491;
+
+      /* main surface */
+      --glass-bg: #F4F8B6;
+      --glass-border: transparent;
+      --glass-shadow: 0 8px 32px rgba(134, 185, 16, 0.15);
+      --glass-shine: transparent;
+
+      --audio-btn-bg: #C4EE5B;
+      --audio-btn-border: rgba(134, 185, 16, 0.4);
+      --audio-btn-color: #121F00;
+      --audio-btn-shadow: 0 10px 24px rgba(134, 185, 16, 0.22);
+      --audio-btn-hover-bg: #A7D142;
+      --squiggle-bg-color: rgba(134, 185, 16, 0.4);
+    }
+
+    body.theme-banana:not(.no-xmas) .main-content-box {
+      border-radius: 36px;
+      border: 1px solid rgba(22, 101, 52, 0.18);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background-image: none;
+      color: #2E3A32;
+      box-shadow: inset 0 1px 0 #FFFFFF, 0 16px 40px rgba(23, 51, 36, 0.12);
+      transition: all 0.5s cubic-bezier(0.2, 0, 0, 1);
+    }
+    body.theme-banana.no-xmas .main-content-box {
       border-radius: 48px;
       border: none;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
-      color: #1E3524;
-      background-image:
-        radial-gradient(rgba(217, 119, 6, 0.16) 1.4px, transparent 1.5px),
-        radial-gradient(rgba(185, 28, 28, 0.10) 1.4px, transparent 1.5px);
-      background-size: 24px 24px, 24px 24px;
-      background-position: 0 0, 12px 12px;
-      box-shadow:
-        inset 0 0 0 2px rgba(180, 83, 9, 0.35),
-        inset 0 0 0 5px #FFF3D9,
-        inset 0 0 0 7px rgba(185, 28, 28, 0.20),
-        0 8px 32px rgba(154, 92, 32, 0.18);
+      color: #1C1D17;
       transition: all 0.5s cubic-bezier(0.2, 0, 0, 1);
     }
     body.theme-banana .main-content-box::before { display: none; }
@@ -160,7 +192,7 @@
     }
 
     /* inactive state: perfectly round pill */
-    body.theme-banana .nav-link {
+    body.theme-banana:not(.no-xmas) .nav-link {
       position: relative;
       overflow: hidden;
       border-radius: 100px;
@@ -169,50 +201,97 @@
       font-size: 0.95rem;
       letter-spacing: 0;
       text-transform: capitalize;
-      color: #3E2C1E;
+      color: #2E3A32;
       z-index: 1;
       transition: color 0.1s ease, transform 0.12s ease, border-radius 0.15s ease, box-shadow 0.12s ease;
-      background: rgba(185, 28, 28, 0.06); /* faint resting state */
+      background: #FFFFFF;
+      border: 1px solid rgba(22, 101, 52, 0.20);
+    }
+    body.theme-banana.no-xmas .nav-link {
+      position: relative;
+      overflow: hidden;
+      border-radius: 100px;
+      padding: 12px 24px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+      text-transform: capitalize;
+      color: #46483B;
+      z-index: 1;
+      transition: color 0.1s ease, transform 0.12s ease, border-radius 0.15s ease, box-shadow 0.12s ease;
+      background: rgba(134, 185, 16, 0.05); /* faint resting state */
     }
 
     body.theme-banana .nav-link::after { display: none; }
 
     /* instant fill highlight on hover */
-    body.theme-banana .nav-link::before {
+    body.theme-banana:not(.no-xmas) .nav-link::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: #B91C1C;
+      background: #F7E4E0;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.08s ease, transform 0.12s ease;
+    }
+    body.theme-banana.no-xmas .nav-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #C4EE5B;
       z-index: -1;
       opacity: 0;
       transition: opacity 0.08s ease, transform 0.12s ease;
     }
 
-    body.theme-banana .nav-link:hover {
+    body.theme-banana:not(.no-xmas) .nav-link:hover {
       transform: scale(1.02);
-      color: #2E2013;
+      color: #2E3A32;
+    }
+    body.theme-banana.no-xmas .nav-link:hover {
+      transform: scale(1.02);
+      color: #121F00;
     }
 
     /* instant highlight on hover */
-    body.theme-banana .nav-link:hover::before {
+    body.theme-banana:not(.no-xmas) .nav-link:hover::before {
+      opacity: 1;
+    }
+    body.theme-banana.no-xmas .nav-link:hover::before {
       opacity: 0.45;
     }
 
     /* active state: the squircle + full color */
-    body.theme-banana .nav-link.active {
+    body.theme-banana:not(.no-xmas) .nav-link.active {
       border-radius: 14px; /* snapping to squircle */
-      color: #FFF7E8;
+      color: #FFFFFF;
+      border-color: #B91C1C;
       transform: scale(1.05);
-      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 16px rgba(185, 28, 28, 0.26);
+    }
+    body.theme-banana.no-xmas .nav-link.active {
+      border-radius: 14px; /* snapping to squircle */
+      color: #121F00;
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(134, 185, 16, 0.2);
     }
 
-    body.theme-banana .nav-link.active::before {
+    body.theme-banana:not(.no-xmas) .nav-link.active::before {
+      background: #B91C1C;
+      opacity: 1;
+    }
+    body.theme-banana.no-xmas .nav-link.active::before {
       opacity: 1;
     }
 
-    body.theme-banana .nav-link:active {
+    body.theme-banana:not(.no-xmas) .nav-link:active {
       transform: translateY(2px) scale(0.96) !important;
       box-shadow: 0 2px 6px rgba(185, 28, 28, 0.28) !important;
+      transition-duration: 0.05s !important;
+    }
+    body.theme-banana.no-xmas .nav-link:active {
+      transform: translateY(2px) scale(0.96) !important;
+      box-shadow: 0 2px 6px rgba(134, 185, 16, 0.2) !important;
       transition-duration: 0.05s !important;
     }
 
@@ -222,10 +301,23 @@
       stroke-linecap: round;
     }
 
-    body.theme-banana .refresh-btn {
+    body.theme-banana:not(.no-xmas) .refresh-btn {
       border-radius: 16px; /* matching the squircle vibe */
       background: #B91C1C;
-      color: #FFF7E8;
+      color: #FFFFFF;
+      padding: 16px 32px;
+      border: none;
+      font-weight: 700;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: all 0.15s cubic-bezier(0.2, 0, 0, 1);
+    }
+    body.theme-banana.no-xmas .refresh-btn {
+      border-radius: 16px; /* matching the squircle vibe */
+      background: #C4EE5B;
+      color: #121F00;
       padding: 16px 32px;
       border: none;
       font-weight: 700;
@@ -236,31 +328,54 @@
       transition: all 0.15s cubic-bezier(0.2, 0, 0, 1);
     }
 
-    body.theme-banana .refresh-btn:hover {
+    body.theme-banana:not(.no-xmas) .refresh-btn:hover {
       background: #991B1B;
       transform: scale(1.04);
       border-radius: 24px; /* expressive shape shifting */
     }
+    body.theme-banana.no-xmas .refresh-btn:hover {
+      background: #A7D142;
+      transform: scale(1.04);
+      border-radius: 24px; /* expressive shape shifting */
+    }
 
-    body.theme-banana .refresh-btn:active {
+    body.theme-banana:not(.no-xmas) .refresh-btn:active {
+      transform: translateY(2px) scale(0.95) !important;
+      border-radius: 10px;
+      transition-duration: 0.05s !important;
+    }
+    body.theme-banana.no-xmas .refresh-btn:active {
       transform: translateY(2px) scale(0.95) !important;
       border-radius: 10px;
       transition-duration: 0.05s !important;
     }
 
-    body.theme-banana .album-item {
+    body.theme-banana:not(.no-xmas) .album-item {
       border-radius: 28px;
       border: none;
-      background: #F9EBC8;
+      background: #EFF3EE;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: all 0.5s cubic-bezier(0.2, 0, 0, 1);
+      overflow: hidden;
+    }
+    body.theme-banana.no-xmas .album-item {
+      border-radius: 28px;
+      border: none;
+      background: #E8ED95;
       box-shadow: 0 4px 12px rgba(0,0,0,0.05);
       transition: all 0.5s cubic-bezier(0.2, 0, 0, 1);
       overflow: hidden;
     }
 
-    body.theme-banana .album-item:hover {
+    body.theme-banana:not(.no-xmas) .album-item:hover {
       transform: translateY(-6px) scale(1.02);
       border-radius: 16px; /* snaps to squircle on hover */
-      box-shadow: 0 12px 24px rgba(185, 28, 28, 0.15);
+      box-shadow: 0 12px 24px rgba(22, 101, 52, 0.15);
+    }
+    body.theme-banana.no-xmas .album-item:hover {
+      transform: translateY(-6px) scale(1.02);
+      border-radius: 16px; /* snaps to squircle on hover */
+      box-shadow: 0 12px 24px rgba(134, 185, 16, 0.15);
     }
 
     body.theme-banana .album-item img {
@@ -272,8 +387,12 @@
       transform: scale(1.08);
     }
 
-    body.theme-banana .social-icon {
-      color: #3E2C1E;
+    body.theme-banana:not(.no-xmas) .social-icon {
+      color: #2E3A32;
+      transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+    }
+    body.theme-banana.no-xmas .social-icon {
+      color: #46483B;
       transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
     }
 
@@ -281,6 +400,9 @@
       transform: scale(1.3) rotate(-10deg);
       color: var(--color-accent);
     }
+
+    body.theme-banana:not(.no-xmas) .project-name { color: #166534; }
+    body.theme-banana.no-xmas .project-name { color: #006874; }
 
     body.theme-banana .main-content-box,
     body.theme-banana .polaroid-card,
@@ -743,27 +865,50 @@
       --backdrop: rgba(20, 20, 20, 0.45);
     }
 
-    body.theme-banana {
-      --panel-bg: #FFF3D9;
-      --panel-border: 1px solid rgba(180, 83, 9, 0.28);
-      --panel-shadow: 0 8px 32px rgba(154, 92, 32, 0.18);
-      --panel-radius: 36px;
-      --panel-text: #3E2C1E;
-      --panel-muted: #6B5744;
-      --panel-rule: rgba(185, 28, 28, 0.25);
-      --chip-bg: rgba(185, 28, 28, 0.08);
-      --chip-border: 1px solid rgba(185, 28, 28, 0.14);
+    body.theme-banana:not(.no-xmas) {
+      --panel-bg: #FFFCF7;
+      --panel-border: 1px solid rgba(22, 101, 52, 0.18);
+      --panel-shadow: 0 16px 40px rgba(23, 51, 36, 0.14);
+      --panel-radius: 28px;
+      --panel-text: #2E3A32;
+      --panel-muted: #55665A;
+      --panel-rule: rgba(185, 28, 28, 0.20);
+      --chip-bg: rgba(22, 101, 52, 0.08);
+      --chip-border: 1px solid rgba(22, 101, 52, 0.16);
       --btn-bg: #B91C1C;
       --btn-bg-hover: #991B1B;
-      --btn-text: #FFF7E8;
+      --btn-text: #FFFFFF;
       --btn-border: 1px solid transparent;
-      --btn-shadow: 0 4px 12px rgba(185, 28, 28, 0.28);
-      --btn-shadow-hover: 0 6px 16px rgba(153, 27, 27, 0.34);
+      --btn-shadow: 0 4px 12px rgba(185, 28, 28, 0.26);
+      --btn-shadow-hover: 0 6px 16px rgba(153, 27, 27, 0.32);
       --btn2-bg: rgba(22, 101, 52, 0.10);
       --btn2-bg-hover: rgba(22, 101, 52, 0.18);
-      --btn2-text: #3E2C1E;
+      --btn2-text: #2E3A32;
+      --btn2-border: 1px solid rgba(22, 101, 52, 0.18);
+      --backdrop: rgba(23, 51, 36, 0.38);
+    }
+
+    body.theme-banana.no-xmas {
+      --panel-bg: #F4F8B6;
+      --panel-border: 1px solid transparent;
+      --panel-shadow: 0 8px 32px rgba(134, 185, 16, 0.15);
+      --panel-radius: 36px;
+      --panel-text: #46483B;
+      --panel-muted: #606253;
+      --panel-rule: rgba(134, 185, 16, 0.3);
+      --chip-bg: rgba(134, 185, 16, 0.14);
+      --chip-border: 1px solid transparent;
+      --btn-bg: #C4EE5B;
+      --btn-bg-hover: #A7D142;
+      --btn-text: #121F00;
+      --btn-border: 1px solid transparent;
+      --btn-shadow: 0 4px 12px rgba(134, 185, 16, 0.2);
+      --btn-shadow-hover: 0 6px 16px rgba(134, 185, 16, 0.28);
+      --btn2-bg: rgba(134, 185, 16, 0.14);
+      --btn2-bg-hover: rgba(134, 185, 16, 0.26);
+      --btn2-text: #46483B;
       --btn2-border: 1px solid transparent;
-      --backdrop: rgba(62, 44, 30, 0.32);
+      --backdrop: rgba(70, 72, 59, 0.28);
     }
 
     /* Credits button (bottom left) */
@@ -882,7 +1027,8 @@
       font-weight: 700;
       text-decoration: none;
     }
-    body.theme-banana .copyright-modal-body a { color: #166534; }
+    body.theme-banana:not(.no-xmas) .copyright-modal-body a { color: #166534; }
+    body.theme-banana.no-xmas .copyright-modal-body a { color: #006874; }
     .copyright-modal-body a:hover { text-decoration: underline; }
     .credit-block .track-list {
       list-style: none;
@@ -1346,7 +1492,8 @@
       color: var(--color-accent);
       transform: scale(1.2);
     }
-    body.theme-banana #social-email[aria-expanded="true"] { color: #B91C1C; transform: scale(1.25) rotate(-6deg); }
+    body.theme-banana:not(.no-xmas) #social-email[aria-expanded="true"] { color: #B91C1C; transform: scale(1.25) rotate(-6deg); }
+    body.theme-banana.no-xmas #social-email[aria-expanded="true"] { color: #121F00; transform: scale(1.25) rotate(-6deg); }
 
     .email-popover {
       max-height: 0;
@@ -1373,7 +1520,8 @@
       box-shadow: var(--panel-shadow);
       color: var(--panel-text);
     }
-    body.theme-banana .email-popover-inner { background: rgba(255, 243, 217, 0.75); box-shadow: none; }
+    body.theme-banana:not(.no-xmas) .email-popover-inner { background: #FFFCF7; box-shadow: none; }
+    body.theme-banana.no-xmas .email-popover-inner { background: rgba(254, 251, 223, 0.75); box-shadow: none; }
     .email-popover-label {
       font-size: 0.72rem;
       text-transform: uppercase;
@@ -1605,7 +1753,6 @@
     .wal-container {
       position: relative;
       display: inline-block;
-      cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
       touch-action: manipulation;
@@ -1613,11 +1760,6 @@
       min-height: 1.2em;
       /* Prevents layout shift during loading */
       transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    .wal-container:active {
-      transform: scale(0.97) !important;
-      transition-duration: 0.05s !important;
     }
 
     .wal-title {
@@ -1647,7 +1789,8 @@
       background: #E7DCC8;
       vertical-align: middle;
     }
-    body.theme-banana .wal-avatar { border-color: #B91C1C; background: #FBEED3; }
+    body.theme-banana:not(.no-xmas) .wal-avatar { border-color: #166534; background: #EAF0EA; }
+    body.theme-banana.no-xmas .wal-avatar { border-color: #86B910; background: #F0F3A2; }
     .wal-avatar-link:focus-visible { outline: 3px solid var(--color-social); outline-offset: 3px; }
 
     .wal-cursor {
@@ -1726,37 +1869,6 @@
       INDICATORS & UTILITIES
       --------------------------------------------------------------------------
       */
-    .animation-indicator {
-      position: absolute;
-      top: -8px;
-      right: -30px;
-      font-size: 0.6rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #9ca3af;
-      opacity: 0;
-      transition-property: opacity;
-      transition-duration: 0.3s;
-      transition-timing-function: ease;
-      pointer-events: none;
-    }
-
-    .wal-container:hover .animation-indicator {
-      opacity: 1;
-    }
-
-    .animation-indicator.on {
-      color: #166534;
-    }
-
-    .animation-indicator.off {
-      color: #B91C1C;
-    }
-
-    body.theme-banana .animation-indicator {
-      color: #6B5744;
-    }
-
     .audio-toggle-btn {
       width: 36px;
       height: 36px;
@@ -2087,7 +2199,8 @@
     .home-peek-item:hover img { transform: scale(1.04); }
     .peb-p { position: absolute; pointer-events: none; z-index: 3; height: auto; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.35)); }
     body.theme-banana .peb-p { display: none; }
-    body.theme-banana .home-peek-item { background: #F9EBC8; }
+    body.theme-banana:not(.no-xmas) .home-peek-item { background: #EFF3EE; }
+    body.theme-banana.no-xmas .home-peek-item { background: #E8ED95; }
     .home-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; }
     .home-links a { color: var(--color-social); font-weight: 600; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 1px; }
     .home-links a:hover { color: var(--color-accent-hover); }
@@ -2113,12 +2226,14 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 1800px;
-      height: 28px;
+      height: auto;
       display: block;
-      overflow: hidden;
       pointer-events: none;
+      user-select: none;
       z-index: 20;
+      opacity: 0.96;
     }
+    body.no-xmas #xmas-garland { display: none; }
     .xmas-bulb {
       opacity: 0.92;
     }
@@ -2356,16 +2471,16 @@
           rgba(163, 29, 51, 0) 100%);
       opacity: 0.75;
     }
-    body:not(.theme-banana) .nav-link.active::before {
+    body:not(.theme-banana):not(.no-xmas) .nav-link.active::before {
       display: block;
       content: "";
       position: static;
       inset: auto;
-      width: 6px;
-      height: 6px;
+      width: 14px;
+      height: 17px;
       margin-right: 6px;
-      border-radius: 9999px;
-      background: #A31D33;
+      border-radius: 0;
+      background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='14'%20height='17'%20viewBox='0%200%2014%2017'%3E%3Cdefs%3E%3CradialGradient%20id='b'%20cx='0.35'%20cy='0.3'%20r='0.75'%3E%3Cstop%20offset='0'%20stop-color='%23F4736F'/%3E%3Cstop%20offset='0.45'%20stop-color='%23D3273E'/%3E%3Cstop%20offset='1'%20stop-color='%237C0F1F'/%3E%3C/radialGradient%3E%3ClinearGradient%20id='c'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23FCE9A8'/%3E%3Cstop%20offset='0.5'%20stop-color='%23D9A93A'/%3E%3Cstop%20offset='1'%20stop-color='%23A87A1E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d='M7%200.5C5.6%200.5%204.7%201.5%204.7%202.7V3.2H9.3V2.7C9.3%201.5%208.4%200.5%207%200.5Z'%20fill='none'%20stroke='%23D9A93A'%20stroke-width='1'/%3E%3Crect%20x='4.2'%20y='3'%20width='5.6'%20height='2.6'%20rx='0.8'%20fill='url(%23c)'/%3E%3Crect%20x='5.4'%20y='5'%20width='3.2'%20height='1'%20rx='0.4'%20fill='%23B8892A'/%3E%3Ccircle%20cx='7'%20cy='11.2'%20r='5.6'%20fill='url(%23b)'/%3E%3Cellipse%20cx='4.9'%20cy='8.9'%20rx='1.5'%20ry='1.9'%20fill='%23FFFFFF'%20opacity='0.85'%20transform='rotate(-22%204.9%208.9)'/%3E%3Cellipse%20cx='8.8'%20cy='13.9'%20rx='1.4'%20ry='0.8'%20fill='%23FF9AA6'%20opacity='0.45'/%3E%3C/svg%3E") center / contain no-repeat;
       box-shadow: none;
       opacity: 1;
       transform: none;
@@ -2373,9 +2488,6 @@
     /* contrast repairs on the frosted winter ground */
     body:not(.theme-banana) .text-gray-400 { color: #4C5B66; }
     body:not(.theme-banana) .text-gray-500 { color: #44525C; }
-    body:not(.theme-banana) .animation-indicator { color: #5A6A74; }
-    body:not(.theme-banana) .animation-indicator.on { color: #147A57; }
-    body:not(.theme-banana) .animation-indicator.off { color: #B3342E; }
     body:not(.theme-banana) #main-content .bg-white\/5 { background-color: rgba(34, 48, 58, 0.06); }
     body:not(.theme-banana) #main-content .border-white\/10 { border-color: rgba(34, 48, 58, 0.16); }
     body:not(.theme-banana) .project-item { border-top-color: rgba(34, 48, 58, 0.22); }
@@ -2385,6 +2497,69 @@
 
   
   
+    /* --------------------------------------------------------------------------
+      NO-XMAS: original Sea-Glass beach restoration (tokens + paint from 0221341).
+      Keeps every GPU and scroll fix: no animation, will-change auto, sticky nav
+      with the mobile relative override, and no backdrop filters.
+      -------------------------------------------------------------------------- */
+    body:not(.theme-banana).no-xmas {
+      --color-bg-primary: #F6F1E6;            /* sg-sand-100 */
+      --color-accent: #2EE6B8;                /* sg seafoam */
+      --color-accent-hover: #3E5566;          /* sg-deep-500 */
+      --color-text-main: #3A2E22;
+      --color-text-muted: #8C7356;
+      --color-text-heading: #3A2E22;
+      --color-nav-text: #3A2E22;
+      --color-social: #3E5566;
+      --gradient-1: #F6F1E6;
+      --gradient-2: #F6F1E6;
+      --gradient-3: #E7DCC8;
+      --gradient-4: #E7DCC8;
+      --audio-btn-bg: #F6F1E6;
+      --audio-btn-border: #CDB892;
+      --audio-btn-color: #3A2E22;
+      --audio-btn-hover-bg: #E7DCC8;
+      --squiggle-bg-color: rgba(46, 230, 184, 0.32);
+      --panel-bg: #F6F1E6;
+      --panel-border: 1px solid #CDB892;
+      --panel-text: #3A2E22;
+      --panel-muted: #8C7356;
+      --panel-rule: #CDB892;
+      --chip-bg: #E7DCC8;
+      --chip-border: 1px solid #CDB892;
+      --btn-bg: #2EE6B8;
+      --btn-bg-hover: #2EE6B8;
+      --btn-text: #06261E;
+      --btn-border: 1px solid #CDB892;
+      --btn2-bg: #E7DCC8;
+      --btn2-bg-hover: #CDB892;
+      --btn2-text: #3A2E22;
+      --btn2-border: 1px solid #CDB892;
+      --backdrop: rgba(11, 18, 24, 0.45);
+    }
+    /* hide the Christmas-only paint */
+    body:not(.theme-banana).no-xmas .main-content-box::after { display: none; }
+    body:not(.theme-banana).no-xmas .nav-link.active::before { display: none; }
+    /* unfiltered sea glass, still fixed for the scroll fix */
+    body:not(.theme-banana).no-xmas #sg-stage-host img.sg-rockcut { position: fixed !important; pointer-events: none; z-index: 1; opacity: 1; filter: none; transform: none; }
+    body:not(.theme-banana).no-xmas #sg-stage-host img.sg-rockcut.rc2 { transform: scaleX(-1); }
+    body:not(.theme-banana).no-xmas .peb-p { filter: none; opacity: 1; }
+    body:not(.theme-banana).no-xmas #squiggle-pebbles { display: inline; transform: translateY(3px); filter: none; }
+    /* beach nav + chrome */
+    body:not(.theme-banana).no-xmas .nav-link { color: #3A2E22; }
+    body:not(.theme-banana).no-xmas .nav-link:hover { color: #06261E; }
+    body:not(.theme-banana).no-xmas .nav-link.active { color: #06261E; }
+    body:not(.theme-banana).no-xmas .wal-avatar { border-color: #CDB892; background: #E7DCC8; }
+    body:not(.theme-banana).no-xmas .home-peek-item { background: #CDB892; }
+    body:not(.theme-banana).no-xmas .refresh-btn { color: #06261E; }
+    body:not(.theme-banana).no-xmas .album-status { color: var(--color-text-muted); border-color: rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.2); }
+    body:not(.theme-banana).no-xmas .text-gray-400 { color: #9CA3AF; }
+    body:not(.theme-banana).no-xmas .text-gray-500 { color: #6B7280; }
+    body:not(.theme-banana).no-xmas #main-content .bg-white\/5 { background-color: rgba(255, 255, 255, 0.05); }
+    body:not(.theme-banana).no-xmas #main-content .border-white\/10 { border-color: rgba(255, 255, 255, 0.10); }
+    body:not(.theme-banana).no-xmas .project-item { border-top-color: rgba(128, 128, 128, 0.25); }
+    body:not(.theme-banana).no-xmas ::selection { background: rgba(46, 230, 184, 0.32); color: #06261E; }
+
     /* === Tailwind v3.4 utilities (CLI-generated from index.html scan) === */
     .pointer-events-none{pointer-events:none}.visible{visibility:visible}.collapse{visibility:collapse}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.isolate{isolation:isolate}.z-0{z-index:0}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.-mt-7{margin-top:-1.75rem}.mb-0{margin-bottom:0}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-3{margin-top:.75rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline{display:inline}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-\[4\/3\]{aspect-ratio:4/3}.h-6{height:1.5rem}.h-8{height:2rem}.min-h-screen{min-height:100vh}.w-1{width:.25rem}.w-3{width:.75rem}.w-40{width:10rem}.w-6{width:1.5rem}.w-full{width:100%}.max-w-6xl{max-width:72rem}.max-w-lg{max-width:32rem}.flex-shrink,.shrink{flex-shrink:1}.grow{flex-grow:1}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.flex-row{flex-direction:row}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.gap-6{gap:1.5rem}.space-x-5>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1.25rem*var(--tw-space-x-reverse));margin-left:calc(1.25rem*(1 - var(--tw-space-x-reverse)))}.space-x-8>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(2rem*var(--tw-space-x-reverse));margin-left:calc(2rem*(1 - var(--tw-space-x-reverse)))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.self-center{align-self:center}.overflow-hidden{overflow:hidden}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-0{border-width:0}.border-t{border-top-width:1px}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0{padding:0}.p-12{padding:3rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-8{padding:2rem}.px-4{padding-left:1rem;padding-right:1rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.pt-6{padding-top:1.5rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.capitalize{text-transform:capitalize}.italic{font-style:italic}.tracking-widest{letter-spacing:.1em}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}@media (min-width:768px){.md\:mb-0{margin-bottom:0}.md\:w-1\/4{width:25%}.md\:w-3\/4{width:75%}.md\:flex-row{flex-direction:row}.md\:flex-col{flex-direction:column}.md\:items-stretch{align-items:stretch}.md\:space-x-8>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(2rem*var(--tw-space-x-reverse));margin-left:calc(2rem*(1 - var(--tw-space-x-reverse)))}.md\:p-12{padding:3rem}.md\:text-5xl{font-size:3rem}.md\:text-5xl,.md\:text-7xl{line-height:1}.md\:text-7xl{font-size:4.5rem}}
   </style>
@@ -2403,20 +2578,7 @@
 
 
 
-  <svg id="xmas-garland" aria-hidden="true" viewBox="0 0 1200 32" preserveAspectRatio="xMidYMin slice">
-    <path d="M0 3 Q100 22 200 3 Q300 22 400 3 Q500 22 600 3 Q700 22 800 3 Q900 22 1000 3 Q1100 22 1200 3" fill="none" stroke="#36533E" stroke-width="1.5" stroke-linecap="round" opacity="0.65" />
-    <circle class="xmas-bulb" cx="100" cy="14" r="4.2" fill="#B91C1C" />
-    <circle class="xmas-bulb" cx="200" cy="7" r="3.8" fill="#F3B94B" />
-    <circle class="xmas-bulb" cx="300" cy="14" r="4.2" fill="#166534" />
-    <circle class="xmas-bulb" cx="400" cy="7" r="3.8" fill="#93C5FD" />
-    <circle class="xmas-bulb" cx="500" cy="14" r="4.2" fill="#B91C1C" />
-    <circle class="xmas-bulb" cx="600" cy="7" r="3.8" fill="#F3B94B" />
-    <circle class="xmas-bulb" cx="700" cy="14" r="4.2" fill="#166534" />
-    <circle class="xmas-bulb" cx="800" cy="7" r="3.8" fill="#93C5FD" />
-    <circle class="xmas-bulb" cx="900" cy="14" r="4.2" fill="#B91C1C" />
-    <circle class="xmas-bulb" cx="1000" cy="7" r="3.8" fill="#F3B94B" />
-    <circle class="xmas-bulb" cx="1100" cy="14" r="4.2" fill="#166534" />
-  </svg>
+  <img id="xmas-garland" src="assets/xmas/string-lights.webp" alt="" aria-hidden="true" decoding="async" />
 
   <div id="bg-canvas-layer" class="fixed inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
     <div class="blob blob-1"></div>
@@ -2505,6 +2667,11 @@
           <h4>Site</h4>
           <p>&copy; 2026 <strong>Walid Elonok</strong> (<a href="https://github.com/walsoup" target="_blank" rel="noopener noreferrer">@walsoup</a>). Source on <a href="https://github.com/walsoup/walsoup" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
         </div>
+        <div class="credit-divider"></div>
+        <div class="credit-block">
+          <h4>Theme</h4>
+          <button type="button" id="xmas-toggle-btn" class="email-popover-btn email-popover-btn-secondary" aria-pressed="false">Disable Christmas theme</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2554,9 +2721,8 @@
         <div id="intro" class="content-section visible">
           <div class="mb-4">
             <a href="https://www.instagram.com/hatespotatosoup" class="wal-avatar-link" target="_blank" rel="noopener noreferrer" aria-label="Walid on Instagram"><img class="wal-avatar" src="https://github.com/walsoup.png?size=240" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='assets/ig-pfp.png';}else{this.closest('.wal-avatar-link').remove();}"></a>
-            <div class="wal-container" id="wal-toggle" role="button" tabindex="0" aria-label="Toggle animations">
+            <div class="wal-container">
               <h1 class="wal-title text-5xl md:text-7xl" id="wal-text">Walsoup</h1>
-                            <span class="animation-indicator" id="animation-indicator">fx: on</span>
             </div>
 
             <div class="relative block">
@@ -2814,20 +2980,13 @@
       const APP_VERSION = '6.7';
 
       const body = document.body;
-      const walToggle = document.getElementById('wal-toggle');
-      const walText = document.getElementById('wal-text');
-      const animationIndicator = document.getElementById('animation-indicator');
       const squiggleSvg = document.getElementById('squiggle-svg');
       const themeHint = document.getElementById('theme-hint');
+      const hintBubble = themeHint && themeHint.querySelector ? themeHint.querySelector('.hint-bubble') : null;
+      const xmasToggleBtn = document.getElementById('xmas-toggle-btn');
+      let xmasOn = localStorage.getItem('wal-xmas') !== 'off';
 
-      let animationsEnabled = (function () {
-        try {
-          const savedFx = localStorage.getItem('wal-fx');
-          if (savedFx === 'on') return true;
-          if (savedFx === 'off') return false;
-        } catch (e) {}
-        return !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-      })();
+      let animationsEnabled = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       let doodleColorCache = null;
       let sgColorCache = null;
       const DEFAULT_UI_THEME = 'banana';
@@ -3186,7 +3345,8 @@
       ====================================================================
       */
       let toastTimer = null;
-      function showToast(message, icon = '🎄', duration = 3500) {
+      function showToast(message, icon, duration = 3500) {
+        if (icon === undefined) icon = xmasOn ? '🎄' : '✨';
         const toast = document.getElementById('wal-toast');
         const toastIcon = document.getElementById('wal-toast-icon');
         const toastMsg = document.getElementById('wal-toast-message');
@@ -3855,7 +4015,7 @@
         doodleColorCache = null;
         sgColorCache = null;
         const mc = document.querySelector('meta[name="theme-color"]');
-        if (mc) mc.setAttribute('content', themeKey === 'banana' ? '#FFF9EE' : '#EDF2F2');
+        if (mc) mc.setAttribute('content', themeKey === 'banana' ? (xmasOn ? '#FDFAF4' : '#FEFBDF') : (xmasOn ? '#EDF2F2' : '#F6F1E6'));
         if (window.__sgSyncTheme) { try { window.__sgSyncTheme(themeKey); } catch (e) {} }
         audioProvider.onThemeChange(themeKey);
         updateAudioTrackLabel();
@@ -3865,6 +4025,21 @@
         if (save) {
           localStorage.setItem('wal-theme', themeKey);
         }
+      }
+
+      function applyXmas() {
+        if (xmasOn) body.classList.remove('no-xmas');
+        else body.classList.add('no-xmas');
+        const mc = document.querySelector('meta[name="theme-color"]');
+        if (mc) mc.setAttribute('content', currentTheme === 'banana' ? (xmasOn ? '#FDFAF4' : '#FEFBDF') : (xmasOn ? '#EDF2F2' : '#F6F1E6'));
+        if (hintBubble) hintBubble.textContent = xmasOn ? '🎄 switch holiday theme' : 'click here to cycle themes';
+        if (xmasToggleBtn) {
+          xmasToggleBtn.textContent = xmasOn ? 'Disable Christmas theme' : 'Enable Christmas theme';
+          xmasToggleBtn.setAttribute('aria-pressed', xmasOn ? 'false' : 'true');
+        }
+        doodleColorCache = null;
+        _sgColors = null;
+        if (window.__sgSyncXmas) { try { window.__sgSyncXmas(); } catch (e) {} }
       }
 
 
@@ -3915,6 +4090,7 @@
       } else {
         setTheme(DEFAULT_UI_THEME, false, true);
       }
+      applyXmas();
 
       /*
       ====================================================================
@@ -4025,16 +4201,8 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
       function updateAnimationState(playIntro = false) {
         if (animationsEnabled) {
           body.classList.add('animations-enabled');
-          animationIndicator.textContent = 'fx: on';
-          animationIndicator.classList.remove('off');
-          animationIndicator.classList.add('on');
-          
         } else {
           body.classList.remove('animations-enabled');
-          animationIndicator.textContent = 'fx: off';
-          animationIndicator.classList.remove('on');
-          animationIndicator.classList.add('off');
-          walText.textContent = 'Walsoup';
         }
       }
 
@@ -4051,28 +4219,6 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
           document.body.classList.add('page-hidden');
         } else {
           document.body.classList.remove('page-hidden');
-        }
-      });
-
-      /*
-      ====================================================================
-      WAL TOGGLE (Animations)
-      ====================================================================
-      */
-      let walClickCount = 0;
-      let walClickTimer = null;
-
-      walToggle.addEventListener('click', function () {
-        animationsEnabled = !animationsEnabled;
-        try { localStorage.setItem('wal-fx', animationsEnabled ? 'on' : 'off'); } catch (e) {}
-        updateAnimationState(true);
-
-      });
-
-      walToggle.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          walToggle.click();
         }
       });
 
@@ -4731,8 +4877,10 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
         var tint = null;
         try { if (pal && typeof PALETTES !== 'undefined' && PALETTES[pal]) tint = PALETTES[pal].tint; } catch (e) {}
         if (!tint) {
-          var FB = { intro: '#D2606F', bio: '#EFF3F2', projects: '#579878', cat: '#E8A0AE', photos: '#A3CBE6' };
-          tint = FB[key] || '#D2606F';
+          var FB = xmasOn
+            ? { intro: '#D2606F', bio: '#EFF3F2', projects: '#579878', cat: '#E8A0AE', photos: '#A3CBE6' }
+            : { intro: '#2EE6B8', bio: '#E4E2C6', projects: '#6A9A3E', cat: '#FF82AA', photos: '#4A82FF' };
+          tint = FB[key] || FB.intro;
         }
         function hstr(s) { var x = 0; for (var i = 0; i < s.length; i++) { x = (x * 31 + s.charCodeAt(i)) | 0; } return x >>> 0; }
         function rng32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -4985,6 +5133,14 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
           closeCopyrightModal();
         }
       });
+
+      if (xmasToggleBtn) {
+        xmasToggleBtn.addEventListener('click', () => {
+          xmasOn = !xmasOn;
+          localStorage.setItem('wal-xmas', xmasOn ? 'on' : 'off');
+          applyXmas();
+        });
+      }
 
       /*
       ====================================================================
@@ -5312,7 +5468,7 @@ const PALETTE_ORDER = [
   "citrine"
 ];
 
-const PALETTES = {
+const XMAS_PALETTES = {
   seafoam: {
     id: "seafoam",
     name: "Cranberry Frost",
@@ -5504,6 +5660,202 @@ const PALETTES = {
     rarity: "treasure"
   }
 };
+
+const BEACH_PALETTES = {
+  seafoam: {
+    id: "seafoam",
+    name: "Seafoam Mint",
+    tagline: "Surf-tumbled turquoise soda-lime",
+    tint: "#2EE6B8",
+    ink: "#06261E",
+    inkNight: "#E7FBF4",
+    density: 0.68,
+    ior: 1.54,
+    coarseness: 0.42,
+    dispersion: 0.12,
+    rim: 0.78,
+    thickness: 16,
+    transparency: 0.64,
+    depth: 1,
+    milky: 0,
+    glow: 0,
+    rarity: "found"
+  },
+  cobalt: {
+    id: "cobalt",
+    name: "Cobalt Tide",
+    tagline: "Apothecary ocean-bottle blue",
+    tint: "#4A82FF",
+    ink: "#071428",
+    inkNight: "#F3F6FF",
+    density: 0.7,
+    ior: 1.56,
+    coarseness: 0.44,
+    dispersion: 0.12,
+    rim: 0.82,
+    thickness: 16,
+    transparency: 0.62,
+    depth: 1.2,
+    milky: 0,
+    glow: 0,
+    rarity: "found"
+  },
+  amber: {
+    id: "amber",
+    name: "Beach Amber",
+    tagline: "Sun-worn bottle glass on wet sand",
+    tint: "#FFA038",
+    ink: "#2A1404",
+    inkNight: "#FFF3E4",
+    density: 0.66,
+    ior: 1.52,
+    coarseness: 0.48,
+    dispersion: 0.12,
+    rim: 0.8,
+    thickness: 15,
+    transparency: 0.64,
+    depth: 1.1,
+    milky: 0,
+    glow: 0,
+    rarity: "rare"
+  },
+  lavender: {
+    id: "lavender",
+    name: "Sea Lavender",
+    tagline: "Manganese-purpled tidal glass",
+    tint: "#D98EFF",
+    ink: "#1A0A24",
+    inkNight: "#F8EEFF",
+    density: 0.64,
+    ior: 1.53,
+    coarseness: 0.4,
+    dispersion: 0.12,
+    rim: 0.76,
+    thickness: 15,
+    transparency: 0.66,
+    depth: 1,
+    milky: 0,
+    glow: 0,
+    rarity: "rare"
+  },
+  rose: {
+    id: "rose",
+    name: "Rose Quartz Shell",
+    tagline: "Chalky pink shell glass",
+    tint: "#FF82AA",
+    ink: "#2A0A14",
+    inkNight: "#FFF1F8",
+    density: 0.62,
+    ior: 1.52,
+    coarseness: 0.46,
+    dispersion: 0.12,
+    rim: 0.8,
+    thickness: 14,
+    transparency: 0.66,
+    depth: 1,
+    milky: 0.04,
+    glow: 0,
+    rarity: "rare"
+  }
+,
+  kelp: {
+    id: "kelp",
+    name: "Kelp Forest",
+    tagline: "Iron-jade bottle from the kelp line",
+    tint: "#6A9A3E",
+    ink: "#0A1A06",
+    inkNight: "#F0F6E6",
+    density: 0.7,
+    ior: 1.55,
+    coarseness: 0.5,
+    dispersion: 0.12,
+    rim: 0.74,
+    thickness: 17,
+    transparency: 0.6,
+    depth: 1.5,
+    milky: 0,
+    glow: 0,
+    rarity: "rare"
+  },
+  milk: {
+    id: "milk",
+    name: "Milk Glass Frost",
+    tagline: "Opalescent beach milk glass",
+    tint: "#E4E2C6",
+    ink: "#1E2418",
+    inkNight: "#1E2418",
+    density: 0.5,
+    ior: 1.48,
+    coarseness: 0.55,
+    dispersion: 0.12,
+    rim: 0.86,
+    thickness: 14,
+    transparency: 0.58,
+    depth: 0.55,
+    milky: 0.46,
+    glow: 0,
+    rarity: "common"
+  },
+  obsidian: {
+    id: "obsidian",
+    name: "Obsidian Tide",
+    tagline: "Volcanic night glass",
+    tint: "#1D4E82",
+    ink: "#F4F8FF",
+    inkNight: "#F4F8FF",
+    density: 0.72,
+    ior: 1.54,
+    coarseness: 0.4,
+    dispersion: 0.12,
+    rim: 0.76,
+    thickness: 16,
+    transparency: 0.6,
+    depth: 2.1,
+    milky: 0,
+    glow: 0,
+    rarity: "common"
+  },
+  ember: {
+    id: "ember",
+    name: "Ember",
+    tagline: "Signal-red cullet, rare on any beach",
+    tint: "#E24B3A",
+    ink: "#2A0C08",
+    inkNight: "#FFF6F5",
+    density: 0.74,
+    ior: 1.52,
+    coarseness: 0.47,
+    dispersion: 0.12,
+    rim: 0.8,
+    thickness: 15,
+    transparency: 0.6,
+    depth: 1.25,
+    milky: 0.02,
+    glow: 0,
+    rarity: "treasure"
+  },
+  citrine: {
+    id: "citrine",
+    name: "Citrine",
+    tagline: "Uranium-glass yellow that holds light after dark",
+    tint: "#C6DE4A",
+    ink: "#1C2408",
+    inkNight: "#1C2408",
+    density: 0.56,
+    ior: 1.5,
+    coarseness: 0.34,
+    dispersion: 0.12,
+    rim: 0.86,
+    thickness: 14,
+    transparency: 0.7,
+    depth: 0.85,
+    milky: 0.1,
+    glow: 0.65,
+    rarity: "treasure"
+  }
+};
+
+let PALETTES = document.body.classList.contains('no-xmas') ? BEACH_PALETTES : XMAS_PALETTES;
 
 const PALETTE_EXTRA = Object.fromEntries(
   PALETTE_ORDER.map((id) => [id, { depth: PALETTES[id].depth, milky: PALETTES[id].milky, glow: PALETTES[id].glow }])
@@ -5900,6 +6252,7 @@ uniform float uUseRock;
 uniform vec2 uPhotoScale;
 uniform float uLineY;
 uniform float uStones;
+uniform float uXmas;
 
 float h21(vec2 p) {
   vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -5957,6 +6310,24 @@ void main() {
 
   float lineY = uLineY + 0.050 * (vn(vec2(px.x / 260.0, 1.7)) - 0.5) + 0.018 * (vn(vec2(px.x / 70.0, 5.3)) - 0.5) + 0.006 * (vn(vec2(px.x / 23.0, 9.1)) - 0.5);
   float below = y01 - lineY;
+
+  if (uUsePhoto > 0.5) {
+    vec2 puv = vec2(frag.x / uResolution.x, 1.0 - frag.y / uResolution.y);
+    puv.x = (puv.x - 0.5) * uPhotoScale.x + 0.5;
+    puv.y = (puv.y - 0.5) * uPhotoScale.y + 0.5;
+    vec3 ph = texture(uPhoto, puv).rgb;
+    ph = mix(ph, ph * vec3(0.25, 0.30, 0.42), night * 0.85);
+    if (uXmas > 0.5) {
+      vec2 q = vec2(frag.x / uResolution.x, 1.0 - frag.y / uResolution.y);
+      float r = length((q - 0.5) * vec2(1.18, 1.0));
+      float vig = 1.0 - smoothstep(0.30, 0.92, r);
+      ph = mix(ph, vec3(0.94, 0.97, 0.98), 0.08 + 0.10 * (1.0 - vig));
+      float spark = step(0.9982, h21(floor(frag / 3.0) + vec2(19.0, 7.0)));
+      ph += spark * 0.18 * vig * (1.0 - night * 0.5);
+    }
+    fragColor = vec4(clamp(ph, 0.0, 1.0), 1.0);
+    return;
+  }
 
   // Frosted Winter Wonderland: icy sky, pine horizon, cream snowfield.
   float horizon = lineY;
@@ -6689,6 +7060,7 @@ class SeaGlassStage {
     this.photoLineY = opts.photoLineY ?? 0.235;
     this.showStones = opts.stones !== false;
     this.lockBackdrop = opts.lockBackdrop === true;
+    this.xmas = opts.xmas === true;
     const loadTex = (url, cb) => {
       if (!url) return;
       const img = new Image();
@@ -7336,6 +7708,7 @@ class SeaGlassStage {
     gl.uniform1f(this.#loc(this.backdropProg, "uUseRock"), this.rockTex ? 1 : 0);
     gl.uniform1f(this.#loc(this.backdropProg, "uLineY"), this.photoLineY);
     gl.uniform1f(this.#loc(this.backdropProg, "uStones"), this.showStones ? 1 : 0);
+    gl.uniform1f(this.#loc(this.backdropProg, "uXmas"), this.xmas ? 1 : 0);
     let psx = 1, psy = 1;
     if (this.photoTex) {
       const ca = pageW / pageH, pa = this.photoAspect || 1;
@@ -7685,6 +8058,7 @@ function mount(root, opts = {}) {
 
 /* ---- souphater.page integration ---- */
 let __sgStage = null;
+let __sgPaintedXmas = null;
 function __sgHost() { return document.getElementById('sg-stage-host'); }
 function __sgSetRockCuts() {
   try {
@@ -7697,9 +8071,23 @@ function __sgMount() {
   if (__sgStage) return;
   const host = __sgHost();
   if (!host) return;
+  const isXmas = !document.body.classList.contains('no-xmas');
+  PALETTES = isXmas ? XMAS_PALETTES : BEACH_PALETTES;
+  __sgPaintedXmas = isXmas;
   __sgSetRockCuts();
   host.classList.add('sg-stage');
-  __sgStage = mount(host, { wear: 0.68, palette: 'seafoam', ground: 'sand', photoLineY: 0.33, stones: false, lockBackdrop: true, tier: 2 }); window.__sgStage = __sgStage;
+  __sgStage = mount(host, {
+    wear: 0.68,
+    palette: 'seafoam',
+    ground: 'sand',
+    photo: isXmas ? 'assets/xmas/winter-trees.jpg' : window.SG_PHOTO_BEACH,
+    rock: isXmas ? null : window.SG_PHOTO_ROCK,
+    photoLineY: 0.33,
+    stones: false,
+    lockBackdrop: true,
+    tier: 2,
+    xmas: isXmas,
+  }); window.__sgStage = __sgStage;
 }
 function __sgUnmount() {
   if (!__sgStage) return;
@@ -7717,8 +8105,12 @@ function __sgUnmount() {
   }
 }
 window.__sgSyncTheme = function(themeKey) {
-  if (themeKey === 'banana') __sgUnmount(); else __sgMount();
+  if (themeKey === 'banana') { __sgUnmount(); return; }
+  const isXmas = !document.body.classList.contains('no-xmas');
+  if (__sgStage && __sgPaintedXmas !== isXmas) __sgUnmount();
+  __sgMount();
 };
+window.__sgSyncXmas = function() { if (!document.body.classList.contains('theme-banana')) window.__sgSyncTheme('default'); };
 let __sgNavLinks = null;
 let __sgNavActive; // undefined sentinel: first sync always writes aria-selected
 const __sgNavSync = () => {
