@@ -2309,6 +2309,10 @@
     body:not(.theme-banana) .sg-rockcut.rc2 { width: 160px; right: 4%; top: 72vh; }
     body:not(.theme-banana) #sg-stage-host img.sg-rockcut.rc2 { transform: scaleX(-1); }
     body:not(.theme-banana) .sg-rockcut.rc3 { width: 80px; right: 16%; top: 88vh; }
+    /* Beach rock cuts sit on open sand; on the winter photo rc1/rc2 (68-72vh)
+       land on the treetops and float. rc3 lands on the snowfield in both. */
+    body:not(.theme-banana):not(.no-xmas) .sg-rockcut.rc1,
+    body:not(.theme-banana):not(.no-xmas) .sg-rockcut.rc2 { display: none; }
 @media (max-width: 700px) {
   body:not(.theme-banana) .sg-rockcut.rc1 { width: 88px; left: 5%; top: calc(100vh - 2vh - 88px); top: calc(100dvh - 2dvh - 88px); bottom: auto; }
   body:not(.theme-banana) .sg-rockcut.rc2 { display: none; }
@@ -4618,9 +4622,11 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
             var size=base*(0.7+rnd()*0.6);
             var img=document.createElement('img');
             img.className='peb-p'; img.src=window.SG_PEBS[idx]; img.alt='';
-            img.style.width=size+'px';
-            img.style.left=(pt[0]-size/2+(rnd()-0.5)*3)+'px';
-            img.style.top=(pt[1]-size/2+(rnd()-0.5)*3)+'px';
+            // Position in % of the wrap: a resize between scatters then moves
+            // the frame with the photo instead of stranding pebbles on the card.
+            img.style.width=(size/W*100)+'%';
+            img.style.left=((pt[0]-size/2+(rnd()-0.5)*3)/W*100)+'%';
+            img.style.top=((pt[1]-size/2+(rnd()-0.5)*3)/H*100)+'%';
             img.style.transform='rotate('+((rnd()-0.5)*60)+'deg)';
             wrap.appendChild(img);
             d+=spacing*(0.85+rnd()*0.4);
@@ -4643,20 +4649,22 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
           var base=Math.max(6, Math.min(10, W/8));
           var spacing=Math.max(8, base);
           var n=Math.max(10, Math.round(2*Math.PI*rx/spacing)), last=-1;
-          function peb(parent, cls, x, y, size){
+          // % of the parent (like scatter) so resizes cannot strand pebbles.
+          function peb(parent, cls, x, y, size, refW, refH){
+            if(!refW||!refH) return;
             var idx;
             do{idx=Math.floor(rnd()*window.SG_PEBS.length)}while(idx===last); last=idx;
             var img=document.createElement('img');
             img.className=cls; img.src=window.SG_PEBS[idx]; img.alt='';
-            img.style.width=size+'px';
-            img.style.left=(x-size/2+(rnd()-0.5)*2)+'px';
-            img.style.top=(y-size/2+(rnd()-0.5)*2)+'px';
+            img.style.width=(size/refW*100)+'%';
+            img.style.left=((x-size/2+(rnd()-0.5)*2)/refW*100)+'%';
+            img.style.top=((y-size/2+(rnd()-0.5)*2)/refH*100)+'%';
             img.style.transform='rotate('+((rnd()-0.5)*60)+'deg)';
             parent.appendChild(img);
           }
           for(var i=0;i<n;i++){
             var a=(i/n)*Math.PI*2+(rnd()-0.5)*0.2;
-            peb(link, 'peb-p', cx+rx*Math.cos(a), cy+ry*Math.sin(a), base*(0.7+rnd()*0.6));
+            peb(link, 'peb-p', cx+rx*Math.cos(a), cy+ry*Math.sin(a), base*(0.7+rnd()*0.6), W, H);
           }
           // Connector: a short shell trail from the ring's lower-right down
           // to the squiggle's left tip (the squiggle sits right of the
@@ -4672,7 +4680,7 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
                 var t=k/(nc+1);
                 var px=ax+dx*t;
                 var py=ay+dy*t;
-                peb(host, 'peb-p peb-conn', px-hr.left, py-hr.top, base*(0.55+rnd()*0.35));
+                peb(host, 'peb-p peb-conn', px-hr.left, py-hr.top, base*(0.55+rnd()*0.35), host.clientWidth, host.clientHeight);
               }
             }
           }
@@ -6473,6 +6481,7 @@ uniform vec2 uLight;
 uniform int uHover;
 uniform float uNight;
 uniform float uSubmerge;
+uniform float uXmas;
 uniform float uNodeFuse[32];
 uniform float uNodeSeed[32];
 uniform float uNodeBasin[32];
@@ -6917,13 +6926,19 @@ void main() {
   // Scatter layer: milky veil gated by frost patches and the palette rim,
   // so clear Shore glass transmits instead of glowing pale everywhere.
   // It scatters ambient light, so at night it keeps its own brightness instead of following the dark backdrop.
-  float milkLum = max(0.18 + 0.82 * clamp(bgLum * 1.5, 0.0, 1.0), 0.34 * uNight);
+  // Xmas: the winter photo is dark pines, not bright sand. Frosted glass
+  // scatters its own pale light there, so the milk floor rises instead of
+  // tracking the backdrop down to muddy grey (beach keeps the low floor).
+  float milkLum = max(mix(0.18, 0.78, uXmas) + 0.82 * clamp(bgLum * 1.5, 0.0, 1.0) * (1.0 - uXmas), 0.34 * uNight);
   vec3 milk = mix(safeTint, vec3(0.92, 0.97, 1.00), 0.58) * milkLum;
   float veilBase = mix(0.008, 0.22, pow(coarseness, 1.2)) + worn * rimChalkiness * 0.20 * (0.50 + 0.50 * lit01);
   float veil = veilBase * (0.80 + 0.40 * cloudA) * mix(0.45, 1.25, frostPatch) * (1.08 - 0.55 * transparencyAmt) * (1.0 + 0.55 * uNight) + milky * (0.65 + 0.35 * cloudB);
   // Thin end of a shard stays clear enough for the sand to show; the thick end keeps its dye.
   veil *= mix(1.0, mix(0.22, 0.78, thick), shard);
-  vec3 bodyLinear = mix(transmittedLinear, milk, clamp(veil, 0.0, 0.82));
+  // Xmas glass sits over a busy dark photo: thicken the frost veil so the
+  // pines ghost faintly through instead of printing through the card.
+  veil *= mix(1.0, 1.45, uXmas);
+  vec3 bodyLinear = mix(transmittedLinear, milk, clamp(veil, 0.0, mix(0.82, 0.90, uXmas)));
 
   // Sand: sparse bright specks and dim pits, 2-6px clumps, and craters of mixed size
   // (many tiny, a few large and stretched). Everything is modulated by the frost patches.
@@ -7751,6 +7766,7 @@ class SeaGlassStage {
     gl.uniform2f(this.#loc(this.glassProg, "uLight"), lightX, lightY);
     gl.uniform1i(this.#loc(this.glassProg, "uHover"), this.hoverIndex);
     gl.uniform1f(this.#loc(this.glassProg, "uSubmerge"), this.submerge);
+    gl.uniform1f(this.#loc(this.glassProg, "uXmas"), this.xmas ? 1 : 0);
     gl.uniform1fv(this.#loc(this.glassProg, "uNodeFuse[0]"), this._u.fuse);
     gl.uniform1fv(this.#loc(this.glassProg, "uNodeSeed[0]"), this._u.seed);
     gl.uniform1fv(this.#loc(this.glassProg, "uNodeBasin[0]"), this._u.basin);

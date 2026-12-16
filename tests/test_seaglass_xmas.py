@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""
+test_seaglass_xmas.py - Regression pins for the sea-glass Christmas theme.
+
+The winter photo backdrop is dark where the beach photo is bright, so:
+- the glass shader's milky veil must not follow backdrop luminance there
+  (it rendered the card and nav pills muddy grey over the pines);
+- the beach rock cut-outs positioned over open sand must not float over
+  the Christmas treetops;
+- pebble photo frames must be positioned relative to their wrap, or a
+  resize strands them scattered across the card until the next relayout.
+"""
+
+import os
+import re
+import unittest
+
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+INDEX_PATH = os.path.join(REPO_ROOT, "index.html")
+
+
+def _read_index():
+    with open(INDEX_PATH, "r", encoding="utf-8") as f:
+        return f.read()
+
+
+class TestSeaglassXmasTheme(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = _read_index()
+
+    def assertPattern(self, pattern, msg):
+        self.assertIsNotNone(re.search(pattern, self.html), msg)
+
+    def test_glass_shader_knows_xmas_and_floors_milk(self):
+        self.assertIn("uniform float uXmas;", self.html,
+                      "GLASS_FRAG must declare uXmas")
+        # Milk brightness floor must rise for xmas instead of tracking bgLum.
+        self.assertPattern(
+            r"milkLum\s*=\s*max\(mix\(0\.18,\s*0\.\d+,\s*uXmas\)",
+            "xmas milk must floor high so dark pines do not drag the veil grey",
+        )
+        # Veil must thicken for xmas so pale frost covers the photo.
+        self.assertPattern(
+            r"veil\s*\*=\s*mix\(1\.0,\s*1\.\d+,\s*uXmas\)",
+            "xmas veil must thicken over the winter photo",
+        )
+
+    def test_glass_pass_uploads_xmas_uniform(self):
+        self.assertPattern(
+            r'uniform1f\(this\.#loc\(this\.glassProg,\s*"uXmas"\)',
+            "glass draw must upload uXmas like the backdrop pass does",
+        )
+
+    def test_xmas_hides_beach_rocks_on_treetops(self):
+        # rc1/rc2 sit at 68-72vh: open sand on the beach, treetops in winter.
+        self.assertPattern(
+            r'body:not\(\.theme-banana\):not\(\.no-xmas\)[^{}]*\.sg-rockcut\.rc[12][^{}]*\{[^}]*display:\s*none',
+            "rc1/rc2 must be hidden in the xmas theme (they float on the pines)",
+        )
+
+    def test_pebble_frames_use_relative_positions(self):
+        # Scatter must place pebbles in % of the wrap so a resize after the
+        # scatter cannot strand them outside the photo frame.
+        scatter = re.search(
+            r"function scatter\(wrap,seed\)\{(.*?)\n        \}\n        // Shell ring",
+            self.html, re.S)
+        self.assertIsNotNone(scatter, "scatter(wrap,seed) not found")
+        body = scatter.group(1)
+        self.assertIn("img.style.left=", body)
+        self.assertIn("'%'", body,
+                      "scatter pebble left/top/width must be % of the wrap")
+        self.assertIsNone(
+            re.search(r"img\.style\.(left|top|width)=[^\n]*\+'px'", body),
+            "scatter must not position pebbles in fixed px")
+
+
+if __name__ == "__main__":
+    unittest.main()
