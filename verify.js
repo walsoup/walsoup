@@ -429,20 +429,20 @@ function assert(condition, message) {
   }
 }
 
-// 1. Initial State Check
-assert(mockDocument.body.classList.contains('theme-banana'), 'Initial theme should be banana');
+// 1. Initial State Check (glass/Tumble is the default: no theme class)
+assert(!mockDocument.body.classList.contains('theme-banana'), 'Initial theme should be the default (glass) theme');
 
-// 2. Squiggle cycles banana -> default (shore, no theme class)
+// 2. Squiggle cycles default -> banana
 const squiggleSvg = mockElements['squiggle-svg'];
 squiggleSvg.click();
 runTimeouts();
-assert(!mockDocument.body.classList.contains('theme-banana'), 'Theme should cycle to the default theme');
+assert(mockDocument.body.classList.contains('theme-banana'), 'Theme should cycle to banana');
 assert(!mockDocument.body.classList.contains('theme-dark'), 'There is no dark theme any more');
 
-// 3. ...and back to banana
+// 3. ...and back to the default (glass) theme
 squiggleSvg.click();
 runTimeouts();
-assert(mockDocument.body.classList.contains('theme-banana'), 'Theme should cycle back to banana');
+assert(!mockDocument.body.classList.contains('theme-banana'), 'Theme should cycle back to the default theme');
 
 console.log('All event listener simulation tests: PASS');
 

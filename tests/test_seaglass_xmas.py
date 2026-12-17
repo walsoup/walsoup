@@ -45,6 +45,12 @@ class TestSeaglassXmasTheme(unittest.TestCase):
             r"veil\s*\*=\s*mix\(1\.0,\s*1\.\d+,\s*uXmas\)",
             "xmas veil must thicken over the winter photo",
         )
+        # But only a touch: 1.45x washed the card out to milky grey, so the
+        # frost blur must dial back for xmas and let the pines read through.
+        self.assertPattern(
+            r"blurPx\s*\*=\s*mix\(1\.0,\s*0\.\d+,\s*uXmas\)",
+            "xmas frost blur must scale down so the winter photo reads through",
+        )
 
     def test_glass_pass_uploads_xmas_uniform(self):
         self.assertPattern(
@@ -68,6 +74,24 @@ class TestSeaglassXmasTheme(unittest.TestCase):
         self.assertIn("width: 100vw", body)
         self.assertIsNone(re.search(r"max-width\s*:\s*1800px", body),
                           "garland must not cap at its natural width")
+
+    def test_xmas_snow_overlay(self):
+        # Falling snow: a canvas overlay shown only in the Christmas theme.
+        # The animation loop must honor reduced-motion (static field, no
+        # loop), stop when Christmas is toggled off, and cancel cleanly.
+        self.assertIn('<canvas id="xmas-snow"', self.html,
+                      "snow canvas element missing")
+        self.assertPattern(
+            r"body\.no-xmas\s+#xmas-snow\s*\{[^}]*display:\s*none",
+            "snow must hide when the Christmas theme is off",
+        )
+        snow = self.html[self.html.index("function initXmasSnow"):]
+        self.assertIn("(prefers-reduced-motion: reduce)", snow,
+                      "snow must check prefers-reduced-motion")
+        self.assertIn("requestAnimationFrame(frame)", snow,
+                      "snow must animate via requestAnimationFrame")
+        self.assertIn("cancelAnimationFrame(raf)", snow,
+                      "snow loop must cancel when Christmas is toggled off")
 
     def test_pebble_frames_use_relative_positions(self):
         # Scatter must place pebbles in % of the wrap so a resize after the

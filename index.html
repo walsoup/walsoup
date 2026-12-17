@@ -2235,6 +2235,16 @@
       opacity: 0.96;
     }
     body.no-xmas #xmas-garland { display: none; }
+    /* Falling snow over the winter backdrop (Christmas theme only) */
+    #xmas-snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 15;
+    }
+    body.no-xmas #xmas-snow { display: none; }
     .xmas-bulb {
       opacity: 0.92;
     }
@@ -2584,6 +2594,8 @@
 
 
   <img id="xmas-garland" src="assets/xmas/string-lights.webp" alt="" aria-hidden="true" decoding="async" />
+
+  <canvas id="xmas-snow" aria-hidden="true"></canvas>
 
   <div id="bg-canvas-layer" class="fixed inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
     <div class="blob blob-1"></div>
@@ -6871,6 +6883,9 @@ void main() {
   // Blur is uniform frost haze, not blotches: one radius per wear level.
   // Crust patches read as opaque white (veil), never as sharp-vs-blurry islands.
   float blurPx = mix(0.4, 24.0, pow(coarseness, 1.35));
+  // Xmas: the winter photo is worth seeing — dial the frost haze back so the
+  // pines read through the glass instead of melting into a white smear.
+  blurPx *= mix(1.0, 0.62, uXmas);
   float rot = sgHash(floor(frag) + vec2(3.0, 11.0)) * 6.2831853;
 
   vec3 bgSrgb = sgBlurBackdrop(uBackdrop, centerUv, uResolution, blurPx, rot);
@@ -6930,15 +6945,16 @@ void main() {
   // Xmas: the winter photo is dark pines, not bright sand. Frosted glass
   // scatters its own pale light there, so the milk floor rises instead of
   // tracking the backdrop down to muddy grey (beach keeps the low floor).
-  float milkLum = max(mix(0.18, 0.78, uXmas) + 0.82 * clamp(bgLum * 1.5, 0.0, 1.0) * (1.0 - uXmas), 0.34 * uNight);
+  float milkLum = max(mix(0.18, 0.60, uXmas) + 0.82 * clamp(bgLum * 1.5, 0.0, 1.0) * (1.0 - uXmas), 0.34 * uNight);
   vec3 milk = mix(safeTint, vec3(0.92, 0.97, 1.00), 0.58) * milkLum;
   float veilBase = mix(0.008, 0.22, pow(coarseness, 1.2)) + worn * rimChalkiness * 0.20 * (0.50 + 0.50 * lit01);
   float veil = veilBase * (0.80 + 0.40 * cloudA) * mix(0.45, 1.25, frostPatch) * (1.08 - 0.55 * transparencyAmt) * (1.0 + 0.55 * uNight) + milky * (0.65 + 0.35 * cloudB);
   // Thin end of a shard stays clear enough for the sand to show; the thick end keeps its dye.
   veil *= mix(1.0, mix(0.22, 0.78, thick), shard);
-  // Xmas glass sits over a busy dark photo: thicken the frost veil so the
-  // pines ghost faintly through instead of printing through the card.
-  veil *= mix(1.0, 1.45, uXmas);
+  // Xmas glass sits over a busy dark photo: thicken the frost veil a touch
+  // so the pines ghost through instead of printing through the card — but
+  // only a touch; 1.45 washed the card out to milky grey.
+  veil *= mix(1.0, 1.12, uXmas);
   vec3 bodyLinear = mix(transmittedLinear, milk, clamp(veil, 0.0, mix(0.82, 0.90, uXmas)));
 
   // Sand: sparse bright specks and dim pits, 2-6px clumps, and craters of mixed size
@@ -8094,7 +8110,9 @@ function __sgMount() {
   __sgSetRockCuts();
   host.classList.add('sg-stage');
   __sgStage = mount(host, {
-    wear: 0.68,
+    // Xmas wear steps down from beach tumble (0.68): less coarseness means
+    // less frost grain/crater crust and blur over the winter photo.
+    wear: isXmas ? 0.55 : 0.68,
     palette: 'seafoam',
     ground: 'sand',
     photo: isXmas ? 'assets/xmas/winter-trees.jpg' : window.SG_PHOTO_BEACH,
@@ -8151,6 +8169,91 @@ if (document.readyState === 'loading' || document.readyState === 'interactive') 
 } else {
   __sgInitialSync();
 }
+
+/* ---- falling snow (Christmas theme only; static field if reduced motion) ---- */
+(function initXmasSnow() {
+  var canvas = document.getElementById('xmas-snow');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var flakes = [];
+  var raf = null;
+  var lastT = 0;
+  var w = 0;
+  var h = 0;
+
+  function xmasOn() { return !document.body.classList.contains('no-xmas'); }
+
+  function spawn(anywhere) {
+    return {
+      x: Math.random() * w,
+      y: anywhere ? Math.random() * h : -6,
+      r: 0.8 + Math.random() * 2.0,
+      vy: 18 + Math.random() * 42,
+      sway: 6 + Math.random() * 16,
+      phase: Math.random() * Math.PI * 2,
+      a: 0.35 + Math.random() * 0.55
+    };
+  }
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = Math.max(40, Math.min(220, Math.round((w * h) / 14000)));
+    flakes = [];
+    for (var i = 0; i < count; i++) flakes.push(spawn(true));
+    if (reduced && xmasOn()) draw(performance.now());
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#ffffff';
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      ctx.globalAlpha = f.a;
+      ctx.beginPath();
+      ctx.arc(f.x + Math.sin(t * 0.001 + f.phase) * f.sway, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function frame(t) {
+    var dt = Math.min(0.05, (t - lastT) / 1000 || 0.016);
+    lastT = t;
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.vy * dt;
+      if (f.y > h + 6) flakes[i] = spawn(false);
+    }
+    draw(t);
+    raf = requestAnimationFrame(frame);
+  }
+
+  function start() {
+    if (raf !== null || !xmasOn()) return;
+    if (reduced) { draw(performance.now()); return; }
+    lastT = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+
+  function stop() {
+    if (raf !== null) { cancelAnimationFrame(raf); raf = null; }
+  }
+
+  window.addEventListener('resize', resize);
+  if (typeof MutationObserver !== 'undefined') {
+    new MutationObserver(function () { if (xmasOn()) start(); else stop(); })
+      .observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+  resize();
+  start();
+})();
 
 </script>
 </body>
