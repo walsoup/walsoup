@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="310" height="44" viewBox="0 0 310 44" role="img" aria-label="walidelonk@gmail.com">
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="44" viewBox="0 0 310 44" role="img" aria-label="meow@souphater.page">
   <style>
     .w { font: 600 20px ui-sans-serif, -apple-system, "Segoe UI", sans-serif; fill: #ffffff; }
     .m { mix-blend-mode: multiply; }
@@ -19,5 +19,5 @@
     </g>
     <rect class="m" x="16" y="0" width="294" height="44" rx="22" fill="#E64980"/>
   </g>
-  <text class="w" x="60" y="29">walidelonk@gmail.com</text>
+  <text class="w" x="60" y="29">meow@souphater.page</text>
 </svg>

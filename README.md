@@ -5,7 +5,7 @@
 <p>
   <a href="https://souphater.page"><strong>souphater.page</strong></a> &nbsp;·&nbsp;
   <a href="https://huggingface.co/walsoup"><strong>hf/walsoup</strong></a> &nbsp;·&nbsp;
-  <a href="mailto:walidelonk@gmail.com"><strong>walidelonk@gmail.com</strong></a> &nbsp;·&nbsp;
+  <a href="mailto:meow@souphater.page"><strong>meow@souphater.page</strong></a> &nbsp;·&nbsp;
   cs @ fsr
 </p>
 
