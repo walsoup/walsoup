@@ -2575,6 +2575,35 @@
     body:not(.theme-banana).no-xmas .project-item { border-top-color: rgba(128, 128, 128, 0.25); }
     body:not(.theme-banana).no-xmas ::selection { background: rgba(46, 230, 184, 0.32); color: #06261E; }
 
+    /* --------------------------------------------------------------------------
+      ETCHED TEXT ON GLASS: card + nav copy reads as if cut into the glass.
+      The SVG filters (#sg-etch-* near the end of <body>) turn each text block's
+      alpha into a height map: diffuse shadow on the top-left groove walls and a
+      specular lip on the lower-right edges (light from the top-left). Ink colors
+      stay solid for contrast. Big display type gets the widest bevel, controls
+      and icons a middle cut, and running copy the shallowest so it stays crisp.
+      Only the sea-glass themes use this; banana keeps its flat ink.
+      -------------------------------------------------------------------------- */
+    body:not(.theme-banana) #main-content .wal-title,
+    body:not(.theme-banana) #main-content h2 {
+      filter: url(#sg-etch-lg);
+    }
+    body:not(.theme-banana) #main-content h3,
+    body:not(.theme-banana) .project-item,
+    body:not(.theme-banana) .nav-link,
+    body:not(.theme-banana) .refresh-btn,
+    body:not(.theme-banana) #main-content .social-icon {
+      filter: url(#sg-etch-sm);
+    }
+    body:not(.theme-banana) #main-content p:not(.project-desc):not(.project-meta),
+    body:not(.theme-banana) #main-content .vibe-item,
+    body:not(.theme-banana) #main-content dt,
+    body:not(.theme-banana) #main-content dd,
+    body:not(.theme-banana) #main-content .home-links a,
+    body:not(.theme-banana) #main-content .album-status {
+      filter: url(#sg-etch-xs);
+    }
+
     /* === Tailwind v3.4 utilities (CLI-generated from index.html scan) === */
     .pointer-events-none{pointer-events:none}.visible{visibility:visible}.collapse{visibility:collapse}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.isolate{isolation:isolate}.z-0{z-index:0}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.-mt-7{margin-top:-1.75rem}.mb-0{margin-bottom:0}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-3{margin-top:.75rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline{display:inline}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-\[4\/3\]{aspect-ratio:4/3}.h-6{height:1.5rem}.h-8{height:2rem}.min-h-screen{min-height:100vh}.w-1{width:.25rem}.w-3{width:.75rem}.w-40{width:10rem}.w-6{width:1.5rem}.w-full{width:100%}.max-w-6xl{max-width:72rem}.max-w-lg{max-width:32rem}.flex-shrink,.shrink{flex-shrink:1}.grow{flex-grow:1}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.flex-row{flex-direction:row}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.gap-6{gap:1.5rem}.space-x-5>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1.25rem*var(--tw-space-x-reverse));margin-left:calc(1.25rem*(1 - var(--tw-space-x-reverse)))}.space-x-8>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(2rem*var(--tw-space-x-reverse));margin-left:calc(2rem*(1 - var(--tw-space-x-reverse)))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.self-center{align-self:center}.overflow-hidden{overflow:hidden}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-0{border-width:0}.border-t{border-top-width:1px}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0{padding:0}.p-12{padding:3rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-8{padding:2rem}.px-4{padding-left:1rem;padding-right:1rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.pt-6{padding-top:1.5rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.capitalize{text-transform:capitalize}.italic{font-style:italic}.tracking-widest{letter-spacing:.1em}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}@media (min-width:768px){.md\:mb-0{margin-bottom:0}.md\:w-1\/4{width:25%}.md\:w-3\/4{width:75%}.md\:flex-row{flex-direction:row}.md\:flex-col{flex-direction:column}.md\:items-stretch{align-items:stretch}.md\:space-x-8>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(2rem*var(--tw-space-x-reverse));margin-left:calc(2rem*(1 - var(--tw-space-x-reverse)))}.md\:p-12{padding:3rem}.md\:text-5xl{font-size:3rem}.md\:text-5xl,.md\:text-7xl{line-height:1}.md\:text-7xl{font-size:4.5rem}}
   </style>
@@ -2986,6 +3015,57 @@
       </main>
     </div>
   </div>
+
+  <!-- Etched-on-glass text bevels: reference filters for the sea-glass CSS above.
+       surfaceScale is negative, so with light from the top-left the upper-left
+       walls fall into shadow and the lower-right lip catches a specular rim.
+       Kept outside every filtered element and never display:none for Safari. -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <filter id="sg-etch-lg" x="-3%" y="-16%" width="106%" height="132%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="0.9" result="height"/>
+        <feDiffuseLighting in="height" surfaceScale="-2.8" diffuseConstant="1.41" lighting-color="#ffffff" result="diffuse">
+          <feDistantLight azimuth="225" elevation="45"/>
+        </feDiffuseLighting>
+        <feComposite in="diffuse" in2="SourceAlpha" operator="in" result="diffuseMasked"/>
+        <feSpecularLighting in="height" surfaceScale="-2.8" specularConstant="1.15" specularExponent="44" lighting-color="#ffffff" result="specular">
+          <feDistantLight azimuth="225" elevation="45"/>
+        </feSpecularLighting>
+        <feComposite in="specular" in2="SourceAlpha" operator="in" result="specularMasked"/>
+        <feBlend in="SourceGraphic" in2="diffuseMasked" mode="multiply" result="shaded"/>
+        <feBlend in="shaded" in2="specularMasked" mode="screen" result="lit"/>
+        <feComposite in="lit" in2="SourceAlpha" operator="in"/>
+      </filter>
+      <filter id="sg-etch-sm" x="-3%" y="-16%" width="106%" height="132%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="0.66" result="height"/>
+        <feDiffuseLighting in="height" surfaceScale="-1.9" diffuseConstant="1.41" lighting-color="#ffffff" result="diffuse">
+          <feDistantLight azimuth="225" elevation="45"/>
+        </feDiffuseLighting>
+        <feComposite in="diffuse" in2="SourceAlpha" operator="in" result="diffuseMasked"/>
+        <feSpecularLighting in="height" surfaceScale="-1.9" specularConstant="0.98" specularExponent="47" lighting-color="#ffffff" result="specular">
+          <feDistantLight azimuth="225" elevation="45"/>
+        </feSpecularLighting>
+        <feComposite in="specular" in2="SourceAlpha" operator="in" result="specularMasked"/>
+        <feBlend in="SourceGraphic" in2="diffuseMasked" mode="multiply" result="shaded"/>
+        <feBlend in="shaded" in2="specularMasked" mode="screen" result="lit"/>
+        <feComposite in="lit" in2="SourceAlpha" operator="in"/>
+      </filter>
+      <filter id="sg-etch-xs" x="-3%" y="-16%" width="106%" height="132%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="0.7" result="height"/>
+        <feDiffuseLighting in="height" surfaceScale="-1.9" diffuseConstant="1.41" lighting-color="#ffffff" result="diffuse">
+          <feDistantLight azimuth="225" elevation="45"/>
+        </feDiffuseLighting>
+        <feComposite in="diffuse" in2="SourceAlpha" operator="in" result="diffuseMasked"/>
+        <feSpecularLighting in="height" surfaceScale="-1.9" specularConstant="0.95" specularExponent="45" lighting-color="#ffffff" result="specular">
+          <feDistantLight azimuth="225" elevation="45"/>
+        </feSpecularLighting>
+        <feComposite in="specular" in2="SourceAlpha" operator="in" result="specularMasked"/>
+        <feBlend in="SourceGraphic" in2="diffuseMasked" mode="multiply" result="shaded"/>
+        <feBlend in="shaded" in2="specularMasked" mode="screen" result="lit"/>
+        <feComposite in="lit" in2="SourceAlpha" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -4631,7 +4711,7 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
           var d=spacing/2, last=-1;
           while(d<P-4){
             var pt=pointAt(d), idx;
-            do{idx=Math.floor(rnd()*window.SG_PEBS.length)}while(idx===last); last=idx;
+            do{idx=Math.floor(rnd()*window.SG_PEBS.length)}while(idx===last||idx===4); last=idx;
             var size=base*(0.7+rnd()*0.6);
             var img=document.createElement('img');
             img.className='peb-p'; img.src=window.SG_PEBS[idx]; img.alt='';
@@ -4646,8 +4726,9 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
           }
         }
         // Shell ring around the title avatar, same sprites as the photo frames.
-        // Slightly elliptical: the bottom dips toward the squiggle so the two
-        // shell trails read as one connected line.
+        // Tight and overlapping, hugging the rim on a near-circle with a
+        // slight bottom dip toward the squiggle so the two shell trails
+        // read as one connected line.
         function frameAvatar(){
           var svg=document.getElementById('squiggle-svg');
           var host=svg?svg.parentElement:null;
@@ -4658,15 +4739,15 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
           var W=link.clientWidth,H=link.clientHeight; if(!W||!H) return;
           if (window.__sgPebblePreload) window.__sgPebblePreload();
           var rnd=mulberry32(777);
-          var cx=W/2, cy=H/2, rx=W/2+3, ry=H/2+7;
-          var base=Math.max(6, Math.min(10, W/8));
-          var spacing=Math.max(8, base);
-          var n=Math.max(10, Math.round(2*Math.PI*rx/spacing)), last=-1;
+          var cx=W/2, cy=H/2, rx=W/2+1, ry=H/2+3;
+          var base=Math.max(7, Math.min(12, W/6));
+          var spacing=Math.max(3.4, base*0.3);
+          var n=Math.max(16, Math.round(2*Math.PI*rx/spacing)), last=-1;
           // % of the parent (like scatter) so resizes cannot strand pebbles.
           function peb(parent, cls, x, y, size, refW, refH){
             if(!refW||!refH) return;
             var idx;
-            do{idx=Math.floor(rnd()*window.SG_PEBS.length)}while(idx===last); last=idx;
+            do{idx=Math.floor(rnd()*window.SG_PEBS.length)}while(idx===last||idx===4); last=idx;
             var img=document.createElement('img');
             img.className=cls; img.src=window.SG_PEBS[idx]; img.alt='';
             img.style.width=(size/refW*100)+'%';
@@ -4675,9 +4756,15 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
             img.style.transform='rotate('+((rnd()-0.5)*60)+'deg)';
             parent.appendChild(img);
           }
+          // Fill pass first (paints behind the main ring): half-step offset,
+          // smaller sprites, so the slivers the main shells miss stay covered.
           for(var i=0;i<n;i++){
-            var a=(i/n)*Math.PI*2+(rnd()-0.5)*0.2;
-            peb(link, 'peb-p', cx+rx*Math.cos(a), cy+ry*Math.sin(a), base*(0.7+rnd()*0.6), W, H);
+            var a=(i/n)*Math.PI*2+Math.PI/n+(rnd()-0.5)*0.08;
+            peb(link, 'peb-p', cx+(rx+(rnd()-0.5)*2)*Math.cos(a), cy+(ry+(rnd()-0.5)*2)*Math.sin(a), base*(0.7+rnd()*0.3), W, H);
+          }
+          for(var i=0;i<n;i++){
+            var a=(i/n)*Math.PI*2+(rnd()-0.5)*0.08;
+            peb(link, 'peb-p', cx+(rx+(rnd()-0.5)*2)*Math.cos(a), cy+(ry+(rnd()-0.5)*2)*Math.sin(a), base*(0.85+rnd()*0.45), W, H);
           }
           // Connector: a short shell trail from the ring's lower-right down
           // to the squiggle's left tip (the squiggle sits right of the
@@ -4688,12 +4775,12 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
               var ax=lr.left+cx+rx*0.64, ay=lr.top+cy+ry*0.77;
               var tx=sr.left+9, ty=sr.top+sr.height*0.5;
               var dx=tx-ax, dy=ty-ay, dist=Math.sqrt(dx*dx+dy*dy);
-              var nc=Math.max(3, Math.min(9, Math.round(dist/8)));
+              var nc=Math.max(5, Math.min(16, Math.round(dist/4.5)));
               for(var k=1;k<=nc;k++){
                 var t=k/(nc+1);
                 var px=ax+dx*t;
                 var py=ay+dy*t;
-                peb(host, 'peb-p peb-conn', px-hr.left, py-hr.top, base*(0.55+rnd()*0.35), host.clientWidth, host.clientHeight);
+                peb(host, 'peb-p peb-conn', px-hr.left, py-hr.top, base*(0.6+rnd()*0.4), host.clientWidth, host.clientHeight);
               }
             }
           }
