@@ -4681,7 +4681,7 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
       })();
       (function pebbleFrames(){
         function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-        function scatter(wrap,seed){
+      function scatter(wrap,seed){
           if (window.__sgPebblePreload) window.__sgPebblePreload();
           wrap.querySelectorAll('.peb-p').forEach(function(e){e.remove()});
           var rnd=mulberry32(seed);
@@ -4707,28 +4707,43 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
             var a=Math.PI+s/rr; return [x0+rr+Math.cos(a)*rr, y0+rr+Math.sin(a)*rr];
           }
           var base=Math.max(6.9, Math.min(20, W/11.52));
-          var spacing=Math.max(7, base*1.05);
-          var d=spacing/2, last=-1;
-          while(d<P-4){
-            var pt=pointAt(d), idx;
+          var gap=Math.max(2, base*0.14);
+          var placed=[], last=-1;
+          function fits(px,py,r){
+            for(var j=0;j<placed.length;j++){
+              var dx=px-placed[j].x, dy=py-placed[j].y, minD=r+placed[j].r+gap;
+              if(dx*dx+dy*dy<minD*minD) return false;
+            }
+            return true;
+          }
+          var d=base*0.55;
+          while(d<P-2){
+            var size=base*(0.7+rnd()*0.55);
+            var r=size/2;
+            var pt=pointAt(d);
+            var cx=pt[0]+(rnd()-0.5)*2, cy=pt[1]+(rnd()-0.5)*2;
+            if(!fits(cx,cy,r)){
+              cx=pt[0]; cy=pt[1];
+              if(!fits(cx,cy,r)){ d+=Math.max(3, base*0.25); continue; }
+            }
+            var idx;
             do{idx=Math.floor(rnd()*window.SG_PEBS.length)}while(idx===last||idx===4); last=idx;
-            var size=base*(0.7+rnd()*0.6);
             var img=document.createElement('img');
             img.className='peb-p'; img.src=window.SG_PEBS[idx]; img.alt='';
             // Position in % of the wrap: a resize between scatters then moves
             // the frame with the photo instead of stranding pebbles on the card.
             img.style.width=(size/W*100)+'%';
-            img.style.left=((pt[0]-size/2+(rnd()-0.5)*3)/W*100)+'%';
-            img.style.top=((pt[1]-size/2+(rnd()-0.5)*3)/H*100)+'%';
+            img.style.left=((cx-r)/W*100)+'%';
+            img.style.top=((cy-r)/H*100)+'%';
             img.style.transform='rotate('+((rnd()-0.5)*60)+'deg)';
             wrap.appendChild(img);
-            d+=spacing*(0.85+rnd()*0.4);
+            placed.push({x:cx,y:cy,r:r});
+            d+=size+gap+rnd()*base*0.2;
           }
         }
         // Shell ring around the title avatar, same sprites as the photo frames.
-        // Tight and overlapping, hugging the rim on a near-circle with a
-        // slight bottom dip toward the squiggle so the two shell trails
-        // read as one connected line.
+        // Non-overlapping ring hugging the rim, with a short spaced connector
+        // trail down toward the squiggle.
         function frameAvatar(){
           var svg=document.getElementById('squiggle-svg');
           var host=svg?svg.parentElement:null;
@@ -4739,10 +4754,19 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
           var W=link.clientWidth,H=link.clientHeight; if(!W||!H) return;
           if (window.__sgPebblePreload) window.__sgPebblePreload();
           var rnd=mulberry32(777);
-          var cx=W/2, cy=H/2, rx=W/2+1, ry=H/2+3;
+          var cx=W/2, cy=H/2, rx=W/2+2, ry=H/2+3;
           var base=Math.max(7, Math.min(12, W/6));
-          var spacing=Math.max(3.4, base*0.3);
-          var n=Math.max(16, Math.round(2*Math.PI*rx/spacing)), last=-1;
+          var gap=Math.max(1.5, base*0.14);
+          var last=-1;
+          var placedAbs=[];
+          var lr=link.getBoundingClientRect();
+          function fitsAbs(ax,ay,r){
+            for(var j=0;j<placedAbs.length;j++){
+              var dx=ax-placedAbs[j].x, dy=ay-placedAbs[j].y, minD=r+placedAbs[j].r+gap;
+              if(dx*dx+dy*dy<minD*minD) return false;
+            }
+            return true;
+          }
           // % of the parent (like scatter) so resizes cannot strand pebbles.
           function peb(parent, cls, x, y, size, refW, refH){
             if(!refW||!refH) return;
@@ -4751,36 +4775,41 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
             var img=document.createElement('img');
             img.className=cls; img.src=window.SG_PEBS[idx]; img.alt='';
             img.style.width=(size/refW*100)+'%';
-            img.style.left=((x-size/2+(rnd()-0.5)*2)/refW*100)+'%';
-            img.style.top=((y-size/2+(rnd()-0.5)*2)/refH*100)+'%';
+            img.style.left=((x-size/2)/refW*100)+'%';
+            img.style.top=((y-size/2)/refH*100)+'%';
             img.style.transform='rotate('+((rnd()-0.5)*60)+'deg)';
             parent.appendChild(img);
           }
-          // Fill pass first (paints behind the main ring): half-step offset,
-          // smaller sprites, so the slivers the main shells miss stay covered.
-          for(var i=0;i<n;i++){
-            var a=(i/n)*Math.PI*2+Math.PI/n+(rnd()-0.5)*0.08;
-            peb(link, 'peb-p', cx+(rx+(rnd()-0.5)*2)*Math.cos(a), cy+(ry+(rnd()-0.5)*2)*Math.sin(a), base*(0.7+rnd()*0.3), W, H);
+          // Single non-overlapping ring pass around the avatar perimeter.
+          var perim=Math.PI*(3*(rx+ry)-Math.sqrt((3*rx+ry)*(rx+3*ry)));
+          var steps=Math.max(24, Math.round(perim/2));
+          for(var i=0;i<steps;i++){
+            var a=(i/steps)*Math.PI*2;
+            var px=cx+rx*Math.cos(a), py=cy+ry*Math.sin(a);
+            var size=base*(0.8+rnd()*0.25);
+            var r=size/2;
+            var ax=lr.left+px, ay=lr.top+py;
+            if(!fitsAbs(ax,ay,r)) continue;
+            peb(link, 'peb-p', px, py, size, W, H);
+            placedAbs.push({x:ax,y:ay,r:r});
           }
-          for(var i=0;i<n;i++){
-            var a=(i/n)*Math.PI*2+(rnd()-0.5)*0.08;
-            peb(link, 'peb-p', cx+(rx+(rnd()-0.5)*2)*Math.cos(a), cy+(ry+(rnd()-0.5)*2)*Math.sin(a), base*(0.85+rnd()*0.45), W, H);
-          }
-          // Connector: a short shell trail from the ring's lower-right down
-          // to the squiggle's left tip (the squiggle sits right of the
-          // avatar, under the Walsoup text), so the two read as one line.
+          // Connector: a short spaced shell trail from the ring's lower-right
+          // down to the squiggle's left tip without overlapping either.
           if(host && svg){
-            var lr=link.getBoundingClientRect(), sr=svg.getBoundingClientRect(), hr=host.getBoundingClientRect();
+            var sr=svg.getBoundingClientRect(), hr=host.getBoundingClientRect();
             if(lr.width && sr.width){
-              var ax=lr.left+cx+rx*0.64, ay=lr.top+cy+ry*0.77;
+              var sx=lr.left+cx+rx*0.64, sy=lr.top+cy+ry*0.77;
               var tx=sr.left+9, ty=sr.top+sr.height*0.5;
-              var dx=tx-ax, dy=ty-ay, dist=Math.sqrt(dx*dx+dy*dy);
-              var nc=Math.max(5, Math.min(16, Math.round(dist/4.5)));
+              var dx=tx-sx, dy=ty-sy, dist=Math.sqrt(dx*dx+dy*dy);
+              var nc=Math.max(2, Math.min(12, Math.ceil(dist/(base*0.7+gap))));
               for(var k=1;k<=nc;k++){
                 var t=k/(nc+1);
-                var px=ax+dx*t;
-                var py=ay+dy*t;
-                peb(host, 'peb-p peb-conn', px-hr.left, py-hr.top, base*(0.6+rnd()*0.4), host.clientWidth, host.clientHeight);
+                var size=base*(0.65+rnd()*0.25);
+                var r=size/2;
+                var ax=sx+dx*t, ay=sy+dy*t;
+                if(!fitsAbs(ax,ay,r)) continue;
+                peb(host, 'peb-p peb-conn', ax-hr.left, ay-hr.top, size, host.clientWidth, host.clientHeight);
+                placedAbs.push({x:ax,y:ay,r:r});
               }
             }
           }
@@ -6430,7 +6459,7 @@ void main() {
       float r = length((q - 0.5) * vec2(1.18, 1.0));
       float vig = 1.0 - smoothstep(0.30, 0.92, r);
       ph = mix(ph, vec3(0.94, 0.97, 0.98), 0.08 + 0.10 * (1.0 - vig));
-      float spark = step(0.9982, h21(floor(frag / 3.0) + vec2(19.0, 7.0)));
+      float spark = step(0.9982, h21(floor(px) + vec2(19.0, 7.0)));
       ph += spark * 0.18 * vig * (1.0 - night * 0.5);
     }
     fragColor = vec4(clamp(ph, 0.0, 1.0), 1.0);
@@ -7487,8 +7516,8 @@ class SeaGlassStage {
     // buffer-px-per-css-px scale every CPU-side coordinate must use - the
     // old code mixed raw dpr into buffers that were capped below dpr, which
     // is what blew the glass nodes up into giant misplaced patches.
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.0);
-    const scale = Math.max(0.6, dpr * (this._q || 1));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+    const scale = Math.max(1.0, dpr * (this._q || 1));
     const vw = Math.max(1, this.canvas.clientWidth || window.innerWidth);
     const vh = Math.max(1, this.canvas.clientHeight || window.innerHeight);
     let w = Math.max(1, Math.round(vw * scale));
@@ -7743,9 +7772,9 @@ class SeaGlassStage {
       if (this._intervals.length >= 50) {
         const si = [...this._intervals].sort((a, b) => a - b);
         const med = si[Math.floor(si.length / 2)];
-        const dprCap = Math.min(window.devicePixelRatio || 1, 1.0);
-        if (med > 22 && this._q * dprCap > 0.65) {
-          this._q = Math.max(this._q * 0.8, 0.6 / dprCap);
+        const dprCap = Math.min(window.devicePixelRatio || 1, 2.0);
+        if (med > 22 && this._q * dprCap > 1.05) {
+          this._q = Math.max(this._q * 0.85, 1.0 / dprCap);
           this.resize();
         } else if (med < 13 && this._q < 1) {
           this._q = Math.min(1, this._q * 1.12);
@@ -8117,9 +8146,9 @@ class SeaGlassStage {
     if (this._intervals.length >= 50) {
       const si = [...this._intervals].sort((a, b) => a - b);
       const med = si[Math.floor(si.length / 2)];
-      const dprCap = Math.min(window.devicePixelRatio || 1, 1.0);
-      if (med > 22 && this._q * dprCap > 0.65) {
-        this._q = Math.max(this._q * 0.8, 0.6 / dprCap);
+      const dprCap = Math.min(window.devicePixelRatio || 1, 2.0);
+      if (med > 22 && this._q * dprCap > 1.05) {
+        this._q = Math.max(this._q * 0.85, 1.0 / dprCap);
         this.resize();
       } else if (med < 13 && this._q < 1) {
         this._q = Math.min(1, this._q * 1.12);
