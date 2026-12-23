@@ -5,8 +5,7 @@ test_seaglass_xmas.py - Regression pins for the sea-glass Christmas theme.
 The winter photo backdrop is dark where the beach photo is bright, so:
 - the glass shader's milky veil must not follow backdrop luminance there
   (it rendered the card and nav pills muddy grey over the pines);
-- the beach rock cut-outs positioned over open sand must not float over
-  the Christmas treetops;
+- nothing decorative may float over the photo (scenery, trophies, rocks);
 - pebble photo frames must be positioned relative to their wrap, or a
   resize strands them scattered across the card until the next relayout.
 """
@@ -58,12 +57,13 @@ class TestSeaglassXmasTheme(unittest.TestCase):
             "glass draw must upload uXmas like the backdrop pass does",
         )
 
-    def test_xmas_hides_beach_rocks_on_treetops(self):
-        # rc1/rc2 sit at 68-72vh: open sand on the beach, treetops in winter.
+    def test_glass_background_is_clear(self):
+        # Glass shows only its photo: no scenery, trophies or loose rocks.
         self.assertPattern(
-            r'body:not\(\.theme-banana\):not\(\.no-xmas\)[^{}]*\.sg-rockcut\.rc[12][^{}]*\{[^}]*display:\s*none',
-            "rc1/rc2 must be hidden in the xmas theme (they float on the pines)",
+            r'body:not\(\.theme-banana\) #bg-canvas-layer > \* \{ display: none; \}',
+            "glass must hide everything in the background layer",
         )
+        self.assertNotIn("sg-rockcut", self.html)
 
     def test_garland_reaches_screen_edges(self):
         # The garland used to cap at its 1800px natural width, leaving bare
