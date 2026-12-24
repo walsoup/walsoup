@@ -46,8 +46,6 @@
       --color-text-heading: #1f2937;
       --color-nav-text: #374151;
       --color-social: #d97706;
-      --animation-speed-slow: 0.5s;
-      --animation-speed-fast: 0.2s;
       --blob-opacity: 0.4;
 
       /* Gradient Colors */
@@ -84,13 +82,7 @@
       box-sizing: border-box;
     }
 
-    /* Ambient animated blobs */
-
-    @keyframes liquidPulse {
-      0% { transform: scale(1); opacity: 0.8; }
-      100% { transform: scale(1.2); opacity: 1; }
-    }
-        /* --------------------------------------------------------------------------
+    /* --------------------------------------------------------------------------
       THEME: BANANA 🍌
       --------------------------------------------------------------------------
       */
@@ -409,8 +401,6 @@
     body.theme-banana .refresh-btn,
     body.theme-banana .audio-toggle-btn,
     body.theme-banana .audio-status-pill,
-    body.theme-banana .wal-toast,
-    body.theme-banana .theme-hint .hint-bubble,
     body.theme-banana .lightbox-modal {
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
@@ -454,32 +444,6 @@
       transition: background 0.8s ease;
     }
 
-    /* Active Animation State for Body: static gradient only (no animated 200% layer) */
-    body.animations-enabled::before {
-      width: 100%;
-      height: 100%;
-      left: 0;
-      top: 0;
-      background-size: 100% 100%;
-      background-position: 0% 0%;
-      animation: none;
-      will-change: auto;
-    }
-
-    @keyframes gradientPan {
-      0% {
-        transform: translate3d(24%, 0, 0);
-      }
-
-      50% {
-        transform: translate3d(-24%, 0, 0);
-      }
-
-      100% {
-        transform: translate3d(24%, 0, 0);
-      }
-    }
-
     /* --------------------------------------------------------------------------
       AMBIENT BLOB SYSTEM
       --------------------------------------------------------------------------
@@ -488,7 +452,6 @@
       position: absolute;
       opacity: var(--blob-opacity);
       z-index: 0;
-      will-change: auto;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       pointer-events: none;
@@ -502,9 +465,6 @@
       left: -100px;
       background: radial-gradient(circle, var(--blob-1-color) 0%, transparent 70%);
       border-radius: 50%;
-      filter: none;
-      animation: none !important;
-      will-change: auto;
     }
 
     .blob-2 {
@@ -514,50 +474,16 @@
       right: -150px;
       background: radial-gradient(circle, var(--blob-2-color) 0%, transparent 70%);
       border-radius: 50%;
-      filter: none;
-      animation: none !important;
-      will-change: auto;
     }
 
-    /* Blob Animation Definitions: static soft gradients (no blur, no float) */
     body.animations-enabled .blob-1 {
       width: 450px;
       height: 450px;
-      background: radial-gradient(circle, var(--blob-1-color) 0%, transparent 70%);
-      border-radius: 50%;
-      filter: none;
-      animation: none !important;
-      will-change: auto;
     }
 
     body.animations-enabled .blob-2 {
       width: 550px;
       height: 550px;
-      background: radial-gradient(circle, var(--blob-2-color) 0%, transparent 70%);
-      border-radius: 50%;
-      filter: none;
-      animation: none !important;
-      will-change: auto;
-    }
-
-    @keyframes blobFloat1 {
-      0% {
-        transform: translate3d(0, 0, 0) scale(1);
-      }
-
-      100% {
-        transform: translate3d(20px, -30px, 0) scale(1.1);
-      }
-    }
-
-    @keyframes blobFloat2 {
-      0% {
-        transform: translate3d(0, 0, 0) scale(1);
-      }
-
-      100% {
-        transform: translate3d(-20px, 30px, 0) scale(1.1);
-      }
     }
 
     /* --------------------------------------------------------------------------
@@ -575,8 +501,6 @@
       cursor: pointer;
       opacity: 0.35;
       transition: opacity 0.4s ease, stroke 0.5s ease, transform 0.3s ease;
-      animation: none;
-      will-change: auto;
       z-index: 1;
     }
 
@@ -647,8 +571,6 @@
       cursor: pointer;
       opacity: 0.75;
       z-index: 1;
-      animation: none;
-      will-change: auto;
       transition: opacity 0.3s ease, stroke 0.4s ease, color 0.4s ease, transform 0.25s ease;
     }
 
@@ -656,22 +578,6 @@
       opacity: 1;
       transform: scale(1.08) rotate(3deg);
       filter: drop-shadow(0 0 10px var(--color-accent));
-    }
-
-    body.animations-enabled .user-doodle-float-1 {
-      animation: none;
-    }
-    body.animations-enabled .user-doodle-float-2 {
-      animation: none;
-    }
-    body.animations-enabled .user-doodle-float-3 {
-      animation: none;
-    }
-    body.animations-enabled .user-doodle-float-4 {
-      animation: none;
-    }
-    body.animations-enabled .user-doodle-float-5 {
-      animation: none;
     }
 
     /* --------------------------------------------------------------------------
@@ -740,55 +646,6 @@
     .vibe-soup-highlight {
       color: var(--color-accent);
       font-weight: 600;
-    }
-
-    /* --------------------------------------------------------------------------
-      TOAST NOTIFICATION COMPONENT
-      --------------------------------------------------------------------------
-      */
-    .wal-toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translate(-50%, 16px) scale(0.92);
-      z-index: 2000;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 16px;
-      border-radius: 9999px;
-      background: rgba(18, 18, 18, 0.88);
-      color: #ffffff;
-      font-size: 0.78rem;
-      line-height: 1.4;
-      font-weight: 500;
-      letter-spacing: 0.015em;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      pointer-events: none;
-      opacity: 0;
-      visibility: hidden;
-      max-width: min(90vw, 440px);
-      transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2), opacity 0.25s ease, visibility 0.25s ease;
-    }
-
-    .wal-toast.show {
-      transform: translate(-50%, 0) scale(1);
-      opacity: 1;
-      visibility: visible;
-    }
-
-    @keyframes toastWobble {
-      0% { transform: translate(-50%, 0) scale(1) rotate(0deg); }
-      25% { transform: translate(-50%, -2px) scale(1.02) rotate(-1.5deg); }
-      75% { transform: translate(-50%, -1px) scale(1.01) rotate(1.5deg); }
-      100% { transform: translate(-50%, 0) scale(1) rotate(0deg); }
-    }
-
-    .wal-toast.shake {
-      animation: toastWobble 0.35s ease-in-out;
     }
 
     /* --------------------------------------------------------------------------
@@ -1323,18 +1180,10 @@
     }
     @media (min-width: 768px) {
       #main-content { flex: 1 1 0; width: auto; min-width: 0; }
-    }
-
-    @media (min-width: 768px) {
       .side-nav {
         position: sticky;
         top: 2.5rem;
         align-self: flex-start;
-      }
-    }
-
-    @media (min-width: 768px) {
-      .side-nav {
         height: calc(100vh - 5rem);
         height: calc(100dvh - 5rem);
         display: flex;
@@ -1415,7 +1264,6 @@
       --------------------------------------------------------------------------
       */
     .social-icon {
-      -webkit-transition: transform 0.2s ease-in-out, color 0.2s ease-in-out;
       transition: transform 0.2s ease-in-out, color 0.2s ease-in-out;
       color: var(--color-social);
       /* Explicit sizing for Safari */
@@ -1432,7 +1280,6 @@
     }
 
     .social-icon:hover {
-      -webkit-transform: scale(1.1);
       transform: scale(1.1);
       color: var(--color-accent-hover);
     }
@@ -1618,7 +1465,6 @@
       SQUIGGLE PATH SVG ANIMATION
       --------------------------------------------------------------------------
       */
-    /* REMOVING OUTLINE FROM SVG AS REQUESTED */
     #squiggle-svg {
       outline: none;
       cursor: pointer;
@@ -1628,8 +1474,6 @@
     #squiggle-svg:focus {
       outline: none;
     }
-
-    /* Intentionally no hover scaling: keep squiggle size stable */
 
     #squiggle-path {
       stroke: var(--color-accent);
@@ -1769,49 +1613,6 @@
     body.theme-banana:not(.no-xmas) .wal-avatar { border-color: #166534; background: #EAF0EA; }
     body.theme-banana.no-xmas .wal-avatar { border-color: #86B910; background: #F0F3A2; }
     .wal-avatar-link:focus-visible { outline: 3px solid var(--color-social); outline-offset: 3px; }
-
-    .wal-cursor {
-      display: inline-block;
-      width: 4px;
-      height: 0.9em;
-      background-color: var(--color-accent);
-      margin-left: 4px;
-      vertical-align: text-bottom;
-      opacity: 0;
-      /* Hidden by default */
-      transition: opacity 0.2s ease, background-color 0.5s ease;
-    }
-
-    /* Animation States */
-    body.animations-enabled .wal-cursor {
-      opacity: 1;
-      animation: none;
-    }
-
-    body.animations-enabled .wal-cursor.typing {
-      animation: none;
-      opacity: 1;
-    }
-
-    /* FINAL STATE - CURSOR REMOVED */
-    body.animations-enabled .wal-cursor.done {
-      animation: none;
-      opacity: 0;
-      display: none;
-      /* Removed from flow */
-    }
-
-    @keyframes blink {
-
-      0%,
-      100% {
-        opacity: 1;
-      }
-
-      50% {
-        opacity: 0;
-      }
-    }
 
     /* --------------------------------------------------------------------------
       SOCIAL CONTAINER ANIMATION
@@ -2008,66 +1809,13 @@
       aspect-ratio: 4 / 3;
     }
 
-    /* --------------------------------------------------------------------------
-      THEME HINT (points to squiggle)
-      --------------------------------------------------------------------------
-      */
-    /* The hint sits just past the squiggle's right tip. */
     #squiggle-svg { width: 10rem; }
-    .theme-hint {
-      position: absolute;
-      left: 11rem;
-      top: 85%;
-      transform: translateY(-50%);
-      z-index: 50;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
-      pointer-events: none;
-    }
-
-    .theme-hint.visible {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(-50%);
-    }
-
-    /* Mobile: don't let the hint overlap the hero area */
-    @media (max-width: 767px) {
-      .theme-hint {
-        display: none;
-      }
-    }
-
-    .theme-hint .hint-bubble {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 9999px;
-      background: rgba(18, 24, 28, 0.82);
-      color: #fff;
-      font-size: 0.85rem;
-      line-height: 1;
-      white-space: nowrap;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-    }
-
-    .theme-hint .hint-arrow {
-      display: none;
-    }
 
     /* --------------------------------------------------------------------------
       MEDIA QUERIES & RESPONSIVENESS
       --------------------------------------------------------------------------
       */
     @media (prefers-reduced-motion: reduce) {
-
-      body.animations-enabled::before,
-      body.animations-enabled .blob-1,
-      body.animations-enabled .blob-2,
       body.animations-enabled .bg-squiggle,
       body.animations-enabled .audio-wave-bars .bar {
         animation: none !important;
@@ -2151,10 +1899,6 @@
       transform: scale(0.9) !important;
       transition-duration: 0.05s !important;
     }
-  
-
-    /* Disable legacy pseudo-element gradients that cause split lines */
-
 
     /* --------------------------------------------------------------------------
       HOME COMPOSITION + SMALL SCREENS + A11Y
@@ -2232,9 +1976,6 @@
       z-index: 15;
     }
     body.no-xmas #xmas-snow { display: none; }
-    .xmas-bulb {
-      opacity: 0.92;
-    }
 
     /* --------------------------------------------------------------------------
       THEME: TUMBLE (default). Real sea glass: mounts the linen-tumble web
@@ -2314,7 +2055,7 @@
        lags one frame behind compositor scrolling and detaches the labels
        from the canvas glass mid-fling. Desktop height/top come from the
        base rules (calc(100vh - 5rem) at top 2.5rem); mobile sticks at the
-       host's top padding. --sg-pin now only drives the rock cuts. */
+       host's top padding. */
     body:not(.theme-banana) .side-nav {
       position: sticky;
       top: 2.5rem;
@@ -2396,7 +2137,6 @@
     body:not(.theme-banana) .nav-link::before { display: none; }
     body:not(.theme-banana) .nav-link:hover { color: #0F2A22; transform: none; }
     body:not(.theme-banana) .nav-link.active { color: #0F2A22; transform: none; }
-    body:not(.theme-banana) #squiggle-path { stroke: #A31D33; }
     #squiggle-pebbles { display: none; }
     body:not(.theme-banana) #squiggle-path { display: none; }
     body:not(.theme-banana) #squiggle-pebbles { display: inline; transform: translateY(3px); filter: grayscale(0.45) brightness(1.08) sepia(0.18) hue-rotate(150deg) saturate(0.65); }
@@ -2577,7 +2317,6 @@
     .pointer-events-none{pointer-events:none}.visible{visibility:visible}.collapse{visibility:collapse}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.isolate{isolation:isolate}.z-0{z-index:0}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.-mt-7{margin-top:-1.75rem}.mb-0{margin-bottom:0}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-3{margin-top:.75rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline{display:inline}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-\[4\/3\]{aspect-ratio:4/3}.h-6{height:1.5rem}.h-8{height:2rem}.min-h-screen{min-height:100vh}.w-1{width:.25rem}.w-3{width:.75rem}.w-40{width:10rem}.w-6{width:1.5rem}.w-full{width:100%}.max-w-6xl{max-width:72rem}.max-w-lg{max-width:32rem}.flex-shrink,.shrink{flex-shrink:1}.grow{flex-grow:1}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.flex-row{flex-direction:row}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.gap-6{gap:1.5rem}.space-x-5>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1.25rem*var(--tw-space-x-reverse));margin-left:calc(1.25rem*(1 - var(--tw-space-x-reverse)))}.space-x-8>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(2rem*var(--tw-space-x-reverse));margin-left:calc(2rem*(1 - var(--tw-space-x-reverse)))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.self-center{align-self:center}.overflow-hidden{overflow:hidden}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-0{border-width:0}.border-t{border-top-width:1px}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0{padding:0}.p-12{padding:3rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-8{padding:2rem}.px-4{padding-left:1rem;padding-right:1rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.pt-6{padding-top:1.5rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.capitalize{text-transform:capitalize}.italic{font-style:italic}.tracking-widest{letter-spacing:.1em}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}@media (min-width:768px){.md\:mb-0{margin-bottom:0}.md\:w-1\/4{width:25%}.md\:w-3\/4{width:75%}.md\:flex-row{flex-direction:row}.md\:flex-col{flex-direction:column}.md\:items-stretch{align-items:stretch}.md\:space-x-8>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(2rem*var(--tw-space-x-reverse));margin-left:calc(2rem*(1 - var(--tw-space-x-reverse)))}.md\:p-12{padding:3rem}.md\:text-5xl{font-size:3rem}.md\:text-5xl,.md\:text-7xl{line-height:1}.md\:text-7xl{font-size:4.5rem}}
   </style>
 </head>
-<!-- ... existing body code ... -->
 
 <body class="text-gray-800">
 
@@ -2620,11 +2359,6 @@
 
     <button id="doodle-clear-btn" class="doodle-btn" title="Clear canvas">Clear</button>
     <button id="doodle-exit-btn" class="doodle-btn doodle-btn-done" title="Save & Exit">Done (Esc)</button>
-  </div>
-
-  <div id="wal-toast" class="wal-toast" role="status" aria-live="polite">
-    <span id="wal-toast-icon">✨</span>
-    <span id="wal-toast-message">Hello!</span>
   </div>
 
   <div id="audio-controls-container" class="audio-container">
@@ -2743,11 +2477,6 @@
             </div>
 
             <div class="relative block">
-              <div class="theme-hint" id="theme-hint" aria-hidden="true">
-                <div class="hint-bubble">🎄 switch holiday theme</div>
-                <div class="hint-arrow"></div>
-              </div>
-
               <svg id="squiggle-svg" class="h-8" viewBox="0 0 160 30" role="button" aria-label="Change theme" tabindex="0">
                 <path id="squiggle-path" d="M 5,15 C 40,30 80,-10 155,15" />
                 <image id="squiggle-pebbles" href="assets/sg/squiggle-pebbles.png?v=1" x="0" y="0" width="160" height="30" preserveAspectRatio="xMidYMid meet" />
@@ -3045,8 +2774,6 @@
       INITIALIZATION
       ====================================================================
       */
-      const APP_VERSION = '6.7';
-
       // Browsers can block storage (reading window.localStorage itself throws) or
       // refuse writes when full. Fall back to memory so the site keeps working.
       // These deliberately shadow the globals for everything in this script.
@@ -3076,20 +2803,16 @@
         };
       }
       const localStorage = safeStorage('localStorage');
-      const sessionStorage = safeStorage('sessionStorage');
 
       const body = document.body;
       const squiggleSvg = document.getElementById('squiggle-svg');
-      const themeHint = document.getElementById('theme-hint');
-      const hintBubble = themeHint && themeHint.querySelector ? themeHint.querySelector('.hint-bubble') : null;
       const xmasToggleBtn = document.getElementById('xmas-toggle-btn');
       let xmasOn = localStorage.getItem('wal-xmas') !== 'off';
 
-      let animationsEnabled = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const animationsEnabled = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       let doodleColorCache = null;
       let sgColorCache = null;
-      const DEFAULT_UI_THEME = 'default';
-      let currentTheme = DEFAULT_UI_THEME;
+      let currentTheme = 'default';
       const audioToggleBtn = document.getElementById('audio-toggle-btn');
 
       /*
@@ -3097,7 +2820,7 @@
       BACKGROUND AUDIO MANAGER
       ====================================================================
       */
-      const Jukebox = (() => {
+      const jukebox = (() => {
 
         // ─── Config ────────────────────────────────────────────────────────────────
         const SECTION_MAP = { intro: 'home', bio: 'bio', projects: 'bio', cat: 'cats', photos: 'photos' };
@@ -3112,11 +2835,8 @@
           photos: { file: 'photos.ogg', title: 'Toby Fox – Flower Cafe' }
         };
 
-        const url = (tab) => {
-            const safeTab = (tab === 'cat' || tab === 'cats') ? 'cats' : (tab || 'home');
-            const def = TRACK_DEFS[safeTab] || TRACK_DEFS.home;
-            return `${BASE}${def.file}?v=1`;
-        };
+        const trackFor = (sectionKey) => TRACK_DEFS[SECTION_MAP[sectionKey] ?? 'home'];
+        const url = (tab) => `${BASE}${TRACK_DEFS[tab].file}?v=1`;
 
         // ─── Web Audio Slot ────────────────────────────────────────────────────────
         class TrackSlot {
@@ -3234,15 +2954,13 @@
             window.addEventListener('focus', () => this._reclaimPlayback());
           }
 
-          onThemeChange() {
-            // Section-based soundtrack; theme does not alter track selection
-          }
-
           onSectionChange(sectionKey) {
             const next = SECTION_MAP[sectionKey] ?? 'home';
             this._reclaimPlayback();
             this._request(next);
           }
+
+          titleFor(sectionKey) { return trackFor(sectionKey).title; }
 
           toggleMuted() {
             this.setMuted(!this._isMuted);
@@ -3414,29 +3132,11 @@
           }
         }
 
-        // ─── Singleton shell ────────────────────────────────────────────────────────
-        let instance = null;
-
-        return {
-          createAudioProvider() {
-            if (!instance) {
-              instance = new JukeboxEngine();
-              instance.init();
-              if (typeof window !== 'undefined') {
-                window.__jukebox = instance;
-              }
-            }
-            return instance;
-          },
-          useBackgroundAudio() {
-            if (!instance) throw new Error('[Jukebox] Call createAudioProvider() first.');
-            return instance;
-          }
-        };
-
+        const engine = new JukeboxEngine();
+        engine.init();
+        window.__jukebox = engine;
+        return engine;
       })();
-
-      const audioProvider = Jukebox.createAudioProvider();
 
       /*
       ====================================================================
@@ -3483,61 +3183,6 @@
 
       /*
       ====================================================================
-      TOAST & EASTER EGG NOTIFICATIONS
-      ====================================================================
-      */
-      let toastTimer = null;
-      function showToast(message, icon, duration = 3500) {
-        if (icon === undefined) icon = xmasOn ? '🎄' : '✨';
-        const toast = document.getElementById('wal-toast');
-        const toastIcon = document.getElementById('wal-toast-icon');
-        const toastMsg = document.getElementById('wal-toast-message');
-        if (!toast || !toastIcon || !toastMsg) return;
-
-        toastIcon.textContent = icon;
-        toastMsg.textContent = message;
-        toast.classList.remove('show', 'shake');
-        void toast.offsetWidth;
-        toast.classList.add('show', 'shake');
-
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.classList.remove('show', 'shake');
-        }, duration);
-      }
-
-      function triggerSoupAlert() {
-        openSoupGame();
-      }
-
-      function triggerCatCouncil() {
-        showToast('🐾 The cat council has approved this website! :3', '🐱', 4000);
-        if (!document.body || !document.body.appendChild) return;
-        for (let i = 0; i < 8; i++) {
-          setTimeout(() => {
-            const paw = document.createElement('div');
-            paw.textContent = Math.random() > 0.5 ? '🐾' : '🐱';
-            paw.style.position = 'fixed';
-            paw.style.left = (Math.random() * 85 + 5) + 'vw';
-            paw.style.top = '-40px';
-            paw.style.fontSize = (Math.random() * 1.5 + 1.2) + 'rem';
-            paw.style.zIndex = '9999';
-            paw.style.pointerEvents = 'none';
-            paw.style.transition = 'transform 3.5s cubic-bezier(0.2, 0.8, 0.4, 1), opacity 3.5s ease-out';
-            document.body.appendChild(paw);
-            requestAnimationFrame(() => {
-              paw.style.transform = `translate3d(${(Math.random() - 0.5) * 80}px, calc(100vh + 60px), 0) rotate(${(Math.random() - 0.5) * 60}deg)`;
-              paw.style.opacity = '0';
-            });
-            setTimeout(() => {
-              if (paw.parentNode) paw.parentNode.removeChild(paw);
-            }, 3600);
-          }, i * 200);
-        }
-      }
-
-      /*
-      ====================================================================
       AUDIO TRACK DISPLAY & ABSORPTION ANIMATION
       ====================================================================
       */
@@ -3547,16 +3192,7 @@
       function updateAudioTrackLabel() {
         const label = document.getElementById('audio-track-label');
         if (!label) return;
-        const trackTitles = {
-          intro: 'Toby Fox – My Castle Town',
-          home: 'Toby Fox – My Castle Town',
-          bio: 'Toby Fox – After the Rain',
-          cat: 'Toby Fox – Catswing',
-          cats: 'Toby Fox – Catswing',
-          photos: 'Toby Fox – Flower Cafe'
-        };
-        const hash = window.location.hash ? window.location.hash.substring(1) : 'intro';
-        const newTrackText = trackTitles[hash] || 'Toby Fox – My Castle Town';
+        const newTrackText = jukebox.titleFor(window.location.hash.substring(1) || 'intro');
 
         const trackChanged = (lastTrackLabel !== '' && lastTrackLabel !== newTrackText);
         lastTrackLabel = newTrackText;
@@ -3605,17 +3241,6 @@
       let currentStroke = null;
       let currentDoodleTool = 'pen'; // 'pen' | 'eraser'
       let currentDoodleColor = 'accent'; // 'accent' | hex color string
-      let doodleCheerIndex = 0;
-
-      const DOODLE_CHEER_MESSAGES = [
-        'Nice work :3',
-        'Looks cute :3',
-        'Masterpiece :3',
-        'Very aesthetic :3',
-        'Clean doodle :3',
-        'Merry doodling :3',
-        'Festive squiggles :3'
-      ];
 
       function getActiveDoodleColor() {
         if (currentDoodleColor !== 'accent') return currentDoodleColor;
@@ -3886,11 +3511,7 @@
           if (filtered.length > 0) {
             localStorage.setItem('wal_crew_doodles', JSON.stringify(filtered));
           } else {
-            if (typeof localStorage.removeItem === 'function') {
-              localStorage.removeItem('wal_crew_doodles');
-            } else {
-              localStorage.setItem('wal_crew_doodles', '[]');
-            }
+            localStorage.removeItem('wal_crew_doodles');
           }
         } catch (_) {}
       }
@@ -3923,7 +3544,6 @@
           ) {
             svg._isErasing = true;
             removeSavedDoodleByElement(svg);
-            showToast('Erased doodle! 🧼', '🧼', 1600);
           }
         });
       }
@@ -3943,14 +3563,7 @@
             if (el.parentNode) el.parentNode.removeChild(el);
           }, 200);
         });
-        try {
-          if (typeof localStorage.removeItem === 'function') {
-            localStorage.removeItem('wal_crew_doodles');
-          } else {
-            localStorage.setItem('wal_crew_doodles', '[]');
-          }
-        } catch (_) {}
-        showToast('All doodles cleared! 🧹', '🧹', 2200);
+        localStorage.removeItem('wal_crew_doodles');
       }
 
       function attachDoodleInteractions(svg) {
@@ -3964,14 +3577,40 @@
         svg.addEventListener('dblclick', function (e) {
           if (e && e.stopPropagation) e.stopPropagation();
           removeSavedDoodleByElement(this);
-          showToast('Doodle deleted! 🫧', '🫧', 1800);
         });
         svg.addEventListener('contextmenu', function (e) {
           if (e && e.preventDefault) e.preventDefault();
           if (e && e.stopPropagation) e.stopPropagation();
           removeSavedDoodleByElement(this);
-          showToast('Doodle deleted! 💨', '🧹', 1800);
         });
+      }
+
+      // Draws one saved doodle ({ strokes, boxWidth, boxHeight, posX, posY }) into the background.
+      function addDoodleToBackground(item) {
+        const svgNs = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNs, 'svg');
+        svg.setAttribute('class', 'bg-squiggle user-doodle-squiggle');
+        svg.setAttribute('viewBox', `0 0 ${item.boxWidth} ${item.boxHeight}`);
+        svg.style.left = `${item.posX}px`;
+        svg.style.top = `${item.posY}px`;
+        svg.style.width = `${item.boxWidth}px`;
+        svg.style.height = `${item.boxHeight}px`;
+
+        // Older saves only have one combined path in `d`.
+        const strokes = item.strokes?.length ? item.strokes : (item.d ? [{ d: item.d }] : []);
+        strokes.forEach(s => {
+          const path = document.createElementNS(svgNs, 'path');
+          path.setAttribute('d', s.d);
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', s.color || 'currentColor');
+          path.setAttribute('stroke-width', '3.5');
+          path.setAttribute('stroke-linecap', 'round');
+          path.setAttribute('stroke-linejoin', 'round');
+          svg.appendChild(path);
+        });
+
+        attachDoodleInteractions(svg);
+        document.getElementById('bg-canvas-layer').appendChild(svg);
       }
 
       function convertDoodleToCrew() {
@@ -4032,53 +3671,12 @@
           return { d: seg, color: stroke.color || 'currentColor' };
         });
 
-        const bgLayer = document.getElementById('bg-canvas-layer') ||
-                        document.querySelector('.bg-squiggle')?.parentElement ||
-                        document.body;
-        if (!bgLayer) return;
+        const doodle = { strokes: strokeItems, boxWidth, boxHeight, posX, posY };
+        addDoodleToBackground(doodle);
 
-        const createSvgEl = (tag) => {
-          return document.createElementNS ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
-        };
-
-        const floatNum = Math.floor(Math.random() * 5) + 1;
-        const floatAnim = `user-doodle-float-${floatNum}`;
-
-        const svg = createSvgEl('svg');
-        svg.setAttribute('class', `bg-squiggle user-doodle-squiggle ${floatAnim}`);
-        svg.setAttribute('viewBox', `0 0 ${boxWidth} ${boxHeight}`);
-        svg.style.left = `${posX}px`;
-        svg.style.top = `${posY}px`;
-        svg.style.width = `${boxWidth}px`;
-        svg.style.height = `${boxHeight}px`;
-
-        strokeItems.forEach(item => {
-          const path = createSvgEl('path');
-          path.setAttribute('d', item.d);
-          path.setAttribute('fill', 'none');
-          path.setAttribute('stroke', item.color);
-          path.setAttribute('stroke-width', '3.5');
-          path.setAttribute('stroke-linecap', 'round');
-          path.setAttribute('stroke-linejoin', 'round');
-          svg.appendChild(path);
-        });
-
-        attachDoodleInteractions(svg);
-
-        bgLayer.appendChild(svg);
-
-        // Save doodle in localStorage
         try {
           const saved = JSON.parse(localStorage.getItem('wal_crew_doodles') || '[]');
-          saved.push({
-            strokes: strokeItems,
-            d: strokeItems.map(s => s.d).join(' '),
-            boxWidth,
-            boxHeight,
-            posX,
-            posY,
-            floatAnim
-          });
+          saved.push(doodle);
           if (saved.length > 20) saved.shift();
           localStorage.setItem('wal_crew_doodles', JSON.stringify(saved));
         } catch (e) {}
@@ -4088,61 +3686,12 @@
         }
         doodleStrokes = [];
         currentStroke = null;
-
-        const cheerMsg = DOODLE_CHEER_MESSAGES[doodleCheerIndex % DOODLE_CHEER_MESSAGES.length];
-        doodleCheerIndex++;
-        showToast(body.classList.contains('theme-banana') ? cheerMsg : 'Saved! Your doodle lives in the banana theme', '🎨', 2600);
       }
 
       function restoreCustomDoodles() {
         try {
           const saved = JSON.parse(localStorage.getItem('wal_crew_doodles') || '[]');
-          const bgLayer = document.getElementById('bg-canvas-layer') ||
-                          document.querySelector('.bg-squiggle')?.parentElement ||
-                          document.body;
-          if (!bgLayer || !Array.isArray(saved) || saved.length === 0) return;
-          const createSvgEl = (tag) => {
-            return document.createElementNS ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
-          };
-          saved.forEach(item => {
-            if (!item) return;
-            const floatAnim = (item.floatAnim && item.floatAnim.startsWith('user-doodle-float-'))
-              ? item.floatAnim
-              : `user-doodle-float-${Math.floor(Math.random() * 5) + 1}`;
-            const svg = createSvgEl('svg');
-            svg.setAttribute('class', `bg-squiggle user-doodle-squiggle ${floatAnim}`);
-            svg.setAttribute('viewBox', `0 0 ${item.boxWidth} ${item.boxHeight}`);
-            svg.style.left = `${item.posX}px`;
-            svg.style.top = `${item.posY}px`;
-            svg.style.width = `${item.boxWidth}px`;
-            svg.style.height = `${item.boxHeight}px`;
-
-            if (Array.isArray(item.strokes) && item.strokes.length > 0) {
-              item.strokes.forEach(s => {
-                const path = createSvgEl('path');
-                path.setAttribute('d', s.d);
-                path.setAttribute('fill', 'none');
-                path.setAttribute('stroke', s.color || 'currentColor');
-                path.setAttribute('stroke-width', '3.5');
-                path.setAttribute('stroke-linecap', 'round');
-                path.setAttribute('stroke-linejoin', 'round');
-                svg.appendChild(path);
-              });
-            } else if (item.d) {
-              const path = createSvgEl('path');
-              path.setAttribute('d', item.d);
-              path.setAttribute('fill', 'none');
-              path.setAttribute('stroke', 'currentColor');
-              path.setAttribute('stroke-width', '3.5');
-              path.setAttribute('stroke-linecap', 'round');
-              path.setAttribute('stroke-linejoin', 'round');
-              svg.appendChild(path);
-            }
-
-            attachDoodleInteractions(svg);
-
-            bgLayer.appendChild(svg);
-          });
+          if (Array.isArray(saved)) saved.filter(Boolean).forEach(addDoodleToBackground);
         } catch (e) {}
       }
 
@@ -4156,7 +3705,6 @@
         if (isDoodleActive) {
           setDoodleTool('pen');
           body.classList.add('doodle-mode-active');
-          showToast('〰️ Doodle Mode! Draw squiggles anywhere', '🎨', 2200);
         } else {
           body.classList.remove('doodle-mode-active');
         }
@@ -4164,59 +3712,32 @@
 
       /*
       ====================================================================
-      THEME SYSTEM (emojis aren't used anymore but eh)
+      THEME SYSTEM
       ====================================================================
       */
-      const THEMES = {
-        default: { name: 'Tumble', icon: '🫧', class: '' },
-        banana: { name: 'Banana', icon: '🍌', class: 'theme-banana' }
-      };
+      function syncThemeColorMeta() {
+        const mc = document.querySelector('meta[name="theme-color"]');
+        if (mc) mc.setAttribute('content', currentTheme === 'banana' ? (xmasOn ? '#FDFAF4' : '#FEFBDF') : (xmasOn ? '#EDF2F2' : '#F6F1E6'));
+      }
 
-      const THEME_ORDER = ['banana', 'default'];
-
-      // Theme keyboard triggers
-      const THEME_CODES = {
-        'reset': DEFAULT_UI_THEME
-      };
-
-      // Shore and banana are both flat, so phones get the same theme choice as desktop.
-      const mobileQuery = window.matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)');
-      const isMobileDevice = () => mobileQuery.matches;
-
-      function setTheme(themeKey, save = true, quiet = false) {
-        // Remove all theme classes
-        Object.values(THEMES).forEach(t => {
-          if (t.class) body.classList.remove(t.class);
-        });
-
-        // Apply new theme
-        const theme = THEMES[themeKey];
-        if (theme && theme.class) {
-          body.classList.add(theme.class);
-        }
+      // Two themes: 'default' (sea glass, no class) and 'banana'.
+      function setTheme(themeKey, save = true) {
+        if (themeKey === 'banana') body.classList.add('theme-banana');
+        else body.classList.remove('theme-banana');
 
         currentTheme = themeKey;
         doodleColorCache = null;
         sgColorCache = null;
-        const mc = document.querySelector('meta[name="theme-color"]');
-        if (mc) mc.setAttribute('content', themeKey === 'banana' ? (xmasOn ? '#FDFAF4' : '#FEFBDF') : (xmasOn ? '#EDF2F2' : '#F6F1E6'));
+        syncThemeColorMeta();
         if (window.__sgSyncTheme) { try { window.__sgSyncTheme(themeKey); } catch (e) {} }
-        audioProvider.onThemeChange(themeKey);
-        updateAudioTrackLabel();
 
-        console.log(`[THEME] Switched to: ${theme.name}`);
-
-        if (save) {
-          localStorage.setItem('wal-theme', themeKey);
-        }
+        if (save) localStorage.setItem('wal-theme', themeKey);
       }
 
       function applyXmas() {
         if (xmasOn) body.classList.remove('no-xmas');
         else body.classList.add('no-xmas');
-        const mc = document.querySelector('meta[name="theme-color"]');
-        if (mc) mc.setAttribute('content', currentTheme === 'banana' ? (xmasOn ? '#FDFAF4' : '#FEFBDF') : (xmasOn ? '#EDF2F2' : '#F6F1E6'));
-        if (hintBubble) hintBubble.textContent = xmasOn ? '🎄 switch holiday theme' : 'click here to cycle themes';
+        syncThemeColorMeta();
         if (xmasToggleBtn) {
           xmasToggleBtn.textContent = xmasOn ? 'Disable Christmas theme' : 'Enable Christmas theme';
           xmasToggleBtn.setAttribute('aria-pressed', xmasOn ? 'false' : 'true');
@@ -4226,120 +3747,16 @@
         if (window.__sgSyncXmas) { try { window.__sgSyncXmas(); } catch (e) {} }
       }
 
-
-
-      /*
-      ====================================================================
-      THEME HINT (Arrow + text)
-      ====================================================================
-      */
-      const THEME_HINT_SESSION_KEY = 'wal-theme-hint-last-shown';
-      const THEME_HINT_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutes
-      let themeHintHideTimer = null;
-
-      function showThemeHint() {
-        if (!themeHint || isMobileDevice()) return;
-
-        const lastShownRaw = sessionStorage.getItem(THEME_HINT_SESSION_KEY);
-        const lastShown = lastShownRaw ? Number(lastShownRaw) : 0;
-        const now = Date.now();
-        if (lastShown && now - lastShown < THEME_HINT_COOLDOWN_MS) return;
-
-        themeHint.classList.add('visible');
-        sessionStorage.setItem(THEME_HINT_SESSION_KEY, String(now));
-
-        if (themeHintHideTimer) clearTimeout(themeHintHideTimer);
-        themeHintHideTimer = setTimeout(() => hideThemeHint(), 7000);
-      }
-
-      function hideThemeHint() {
-        if (!themeHint) return;
-        themeHint.classList.remove('visible');
-        if (themeHintHideTimer) {
-          clearTimeout(themeHintHideTimer);
-          themeHintHideTimer = null;
-        }
-      }
-
-      function getNextThemeKey(fromKey) {
-        const currentIndex = THEME_ORDER.indexOf(fromKey);
-        const startIndex = currentIndex >= 0 ? currentIndex : 0;
-        return THEME_ORDER[(startIndex + 1) % THEME_ORDER.length];
-      }
-
-      // Theme initialization: load saved theme when valid, otherwise default.
-      const savedTheme = localStorage.getItem('wal-theme');
-      if (savedTheme && THEMES[savedTheme]) {
-        setTheme(savedTheme, false, true);
-      } else {
-        setTheme(DEFAULT_UI_THEME, false, true);
-      }
+      setTheme(localStorage.getItem('wal-theme') === 'banana' ? 'banana' : 'default', false);
       applyXmas();
 
-      /*
-      ====================================================================
-      SECRET CODE DETECTOR (KEYBOARD)
-      ====================================================================
-      */
-      let keySequence = [];
-      const MAX_KEY_LENGTH = 10;
-
       document.addEventListener('keydown', (e) => {
-        // Ignore if typing in an input (good practice allegedly)
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-
-        if (e.key === 'Escape') {
-          if (isDoodleActive) toggleDoodleMode(false);
-        }
-
-        keySequence.push(e.key.toLowerCase());
-        if (keySequence.length > MAX_KEY_LENGTH) {
-          keySequence.shift();
-        }
-
-        const typed = keySequence.join('');
-
-        // Check for theme codes
-        for (const [code, themeKey] of Object.entries(THEME_CODES)) {
-          if (typed.endsWith(code)) {
-            setTheme(themeKey);
-            keySequence = []; // Reset after match
-            return;
-          }
-        }
-
-        // Soup love easter egg 🥣
-        if (typed.endsWith('soup') || typed.endsWith('potato')) {
-          triggerSoupAlert();
-          keySequence = [];
-          return;
-        }
-
-        // Cat council easter egg 🐾
-        if (typed.endsWith('meow') || typed.endsWith('cat')) {
-          triggerCatCouncil();
-          keySequence = [];
-          return;
-        }
-
-        // Doodle mode easter egg 〰️
-        if (typed.endsWith('draw') || typed.endsWith('doodle')) {
-          toggleDoodleMode();
-          keySequence = [];
-          return;
-        }
-
-        // Clear all doodles easter egg 🧹
-        if (typed.endsWith('clean') || typed.endsWith('clear') || typed.endsWith('erase')) {
-          clearAllDoodles();
-          keySequence = [];
-          return;
-        }
+        if (e.key === 'Escape' && isDoodleActive) toggleDoodleMode(false);
       });
 
       /*
       ====================================================================
-SQUIGGLE INTERACTIONS (Cycle Themes)
+      SQUIGGLE INTERACTIONS (Cycle Themes)
       ====================================================================
       */
       let squiggleClickCount = 0;
@@ -4347,7 +3764,6 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
 
       squiggleSvg.addEventListener('click', function (e) {
         e.preventDefault();
-        hideThemeHint();
         squiggleClickCount++;
 
         if (squiggleClickTimer) clearTimeout(squiggleClickTimer);
@@ -4355,8 +3771,7 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
         squiggleClickTimer = setTimeout(() => {
           // Single click = cycle theme
           if (squiggleClickCount === 1) {
-            const nextTheme = getNextThemeKey(currentTheme);
-            setTheme(nextTheme);
+            setTheme(currentTheme === 'banana' ? 'default' : 'banana');
           }
           squiggleClickCount = 0;
         }, 400);
@@ -4371,27 +3786,12 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
         }
       });
 
-      // If they linger on the site for a bit, give a gentle hint on Home.
-      setTimeout(() => {
-        const key = (window.location.hash || '#intro').substring(1) || 'intro';
-        if (key === 'intro') showThemeHint();
-      }, 30000);
-
       /*
       ====================================================================
       ANIMATION CONTROLLER
       ====================================================================
       */
-      function updateAnimationState(playIntro = false) {
-        if (animationsEnabled) {
-          body.classList.add('animations-enabled');
-        } else {
-          body.classList.remove('animations-enabled');
-        }
-      }
-
-      // Init state + Play Typewriter immediately
-      updateAnimationState(false);
+      if (animationsEnabled) body.classList.add('animations-enabled');
 
       // Pause background animation work while the tab is hidden.
       document.addEventListener('visibilitychange', function () {
@@ -4466,10 +3866,6 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
         projects: document.getElementById('projects'),
         cat: document.getElementById('cat'),
         photos: document.getElementById('photos'),
-      };
-
-      const factElements = {
-        cat: document.getElementById('cat-fact')
       };
 
       const navLinks = document.querySelectorAll('.nav-link');
@@ -4634,10 +4030,6 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
       async function fetchDriveFiles(folderId) {
         const fallbackKey = folderId === DRIVE_FOLDERS.cats ? 'cats' : 'photos';
 
-        if (!GOOGLE_API_KEY || GOOGLE_API_KEY.includes('PASTE_YOUR')) {
-          return DRIVE_FALLBACK[fallbackKey] || [];
-        }
-
         const cacheKey = `wal-drive-cache-${folderId}`;
         try {
           const cached = localStorage.getItem(cacheKey);
@@ -4680,7 +4072,7 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
           console.warn('[DRIVE] Remote fetch error, falling back to curated assets:', fetchErr);
         }
 
-        return DRIVE_FALLBACK[fallbackKey] || [];
+        return DRIVE_FALLBACK[fallbackKey];
       }
 
 
@@ -4689,7 +4081,7 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
       // so the frames don't collapse and dump alt text over the lede.
       (function buildHomePeek() {
         const peek = document.getElementById('home-peek');
-        const pool = (DRIVE_FALLBACK.cats || []).slice();
+        const pool = DRIVE_FALLBACK.cats.slice();
         if (!peek || !pool.length) return;
         pool.sort(() => Math.random() - 0.5);
         const urlsFor = (id) => [
@@ -4937,7 +4329,7 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
         var __pebBanana=document.body.classList.contains('theme-banana');
         new MutationObserver(function(){ var b=document.body.classList.contains('theme-banana'); if(b!==__pebBanana){ __pebBanana=b; if(!b) wrapAll(); } }).observe(document.body,{attributes:true,attributeFilter:['class']});
         var rz; window.addEventListener('resize',function(){clearTimeout(rz); rz=setTimeout(function(){ if(!document.body.classList.contains('theme-banana')) wrapAll(); },250)});
-        // First paint can run before the Tailwind CDN lands, when the grid is
+        // First paint can run before the images land, when the grid is
         // ~2x wider than final. Re-scatter once layout settles so pebbles hug
         // the frames instead of stranding columns down the page.
         var settleT = 0;
@@ -4972,24 +4364,7 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
         status.textContent = 'Loading album from Drive…';
 
         try {
-          const folderId = DRIVE_FOLDERS[albumKey];
-          if (!folderId) throw new Error('Unknown album folder');
-
-          let items = [];
-          try {
-            items = await fetchDriveFiles(folderId);
-          } catch (e) {
-            items = DRIVE_FALLBACK[albumKey] || [];
-          }
-
-          if (!items || !items.length) {
-            items = DRIVE_FALLBACK[albumKey] || [];
-          }
-
-          if (!items.length) {
-            status.textContent = 'No photos found in this Drive folder.';
-            return;
-          }
+          const items = await fetchDriveFiles(DRIVE_FOLDERS[albumKey]);
 
           // Randomize order cuz nobody wants a stale website
           items.sort(() => Math.random() - 0.5);
@@ -5083,7 +4458,7 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
           }
 
           if (key === 'cat') {
-            factElements.cat.textContent = getRandomFact(CAT_FACT_DB);
+            refreshCatFact();
             loadAlbum('cats');
           }
           if (key === 'photos') loadAlbum('photos');
@@ -5101,16 +4476,10 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
           layer.setAttribute('aria-hidden', 'true');
           mc.insertBefore(layer, mc.firstChild);
         }
-        var link = document.getElementById(key + '-nav-link');
-        var pal = link && link.dataset ? link.dataset.sgPalette : null;
-        var tint = null;
-        try { if (pal && typeof PALETTES !== 'undefined' && PALETTES[pal]) tint = PALETTES[pal].tint; } catch (e) {}
-        if (!tint) {
-          var FB = xmasOn
-            ? { intro: '#D2606F', bio: '#EFF3F2', projects: '#579878', cat: '#E8A0AE', photos: '#A3CBE6' }
-            : { intro: '#2EE6B8', bio: '#E4E2C6', projects: '#6A9A3E', cat: '#FF82AA', photos: '#4A82FF' };
-          tint = FB[key] || FB.intro;
-        }
+        var tints = xmasOn
+          ? { intro: '#D2606F', bio: '#EFF3F2', projects: '#579878', cat: '#E8A0AE', photos: '#A3CBE6' }
+          : { intro: '#2EE6B8', bio: '#E4E2C6', projects: '#6A9A3E', cat: '#FF82AA', photos: '#4A82FF' };
+        var tint = tints[key] || tints.intro;
         function hstr(s) { var x = 0; for (var i = 0; i < s.length; i++) { x = (x * 31 + s.charCodeAt(i)) | 0; } return x >>> 0; }
         function rng32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
         var rnd = rng32(hstr('sg-acc-' + key));
@@ -5133,25 +4502,14 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
         layer.classList.remove('on');
         window.__sgAccT = setTimeout(function () { layer.innerHTML = inner; layer.classList.add('on'); }, 240);
       }
-      window.sgGlassAccent = sgGlassAccent;
 
       function handleHashChange() {
         updateActiveLink();
         const hash = window.location.hash;
         const key = hash ? hash.substring(1) : 'intro';
-        Jukebox.useBackgroundAudio().onSectionChange(key);
+        jukebox.onSectionChange(key);
         showSection(key);
         updateAudioTrackLabel();
-
-        // If they return to Home after navigating elsewhere, point at the squiggle.I SPENT AGES WITH THEMES
-        if (key === 'intro') {
-          const prevKey = sessionStorage.getItem('wal-prev-section');
-          if (prevKey && prevKey !== 'intro') {
-            showThemeHint();
-          }
-        }
-
-        sessionStorage.setItem('wal-prev-section', key);
       }
 
       window.addEventListener('hashchange', handleHashChange);
@@ -5194,19 +4552,16 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
 
       if (audioToggleBtn) {
         const syncAudioButtonUi = () => {
-          const muted = Jukebox.useBackgroundAudio().isMuted;
+          const muted = jukebox.isMuted;
           audioToggleBtn.textContent = muted ? '🔇' : '🔊';
           audioToggleBtn.setAttribute('aria-label', muted ? 'Unmute background audio' : 'Mute background audio');
           audioToggleBtn.setAttribute('title', muted ? 'Unmute background audio' : 'Mute background audio');
         };
         syncAudioButtonUi();
         audioToggleBtn.addEventListener('click', () => {
-          Jukebox.useBackgroundAudio().toggleMuted();
-          syncAudioButtonUi();
+          jukebox.toggleMuted();
         });
-        window.addEventListener('wal-jukebox-mute-change', () => {
-          syncAudioButtonUi();
-        });
+        window.addEventListener('wal-jukebox-mute-change', syncAudioButtonUi);
       }
 
       // Background squiggles playful interaction
@@ -5229,18 +4584,16 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
       }
 
       // Bio vibe interactive triggers
-      const vibeSoup = document.getElementById('vibe-soup') || document.getElementById('chip-potato-soup');
-      if (vibeSoup) {
-        vibeSoup.addEventListener('click', triggerSoupAlert);
-        vibeSoup.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerSoupAlert(); }
+      const onActivate = (id, action) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', action);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); action(); }
         });
-      }
-
-      const vibeDoodle = document.getElementById('vibe-doodle-trigger') || document.getElementById('chip-doodle-mode');
-      if (vibeDoodle) {
-        vibeDoodle.addEventListener('click', () => toggleDoodleMode(true));
-      }
+      };
+      onActivate('vibe-soup', openSoupGame);
+      onActivate('vibe-doodle-trigger', () => toggleDoodleMode(true));
 
       // Email interactive popover actions (Copy & Reach out)
       const socialEmailBtn = document.getElementById('social-email');
@@ -5329,9 +4682,7 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
             if (ta.parentNode) ta.parentNode.removeChild(ta);
           }
           if (onSuccess) onSuccess();
-        } catch (_) {
-          showToast('meow@souphater.page', '', 4500);
-        }
+        } catch (_) {}
       }
 
       // Bottom-left info button & copyright modal
@@ -5806,17 +5157,11 @@ SQUIGGLE INTERACTIONS (Cycle Themes)
       restoreCustomDoodles();
       updateAudioTrackLabel();
 
-      console.log(`[SYSTEM] v${APP_VERSION} loaded.`);
-      console.log(`[HINT] Try typing: reset, soup, cat, or draw. Click squiggles to cycle or wiggle :3`);
-
-
     });
   </script>
 <script type="module">
 window.SG_PHOTO_BEACH = "assets/sg/photo-beach.jpg?v=1";
 window.SG_PHOTO_ROCK = "assets/sg/photo-rock.jpg?v=1";
-window.SG_ROCK_CUT1 = "assets/sg/rock-cut1.webp?v=1";
-window.SG_ROCK_CUT2 = "assets/sg/rock-cut2.webp?v=1";
 /* Generated by tools/tokens/build.mjs from tokens/. Do not edit. */
 const PALETTE_ORDER = [
   "seafoam",

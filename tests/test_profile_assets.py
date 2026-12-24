@@ -244,7 +244,7 @@ class TestProfileAssets(unittest.TestCase):
         self.assertGreaterEqual(len(rects), 2, "dialogue-susie.svg should have at least 2 rects for double border")
         images = [elem for elem in root.iter() if elem.tag.endswith("image")]
         self.assertGreaterEqual(len(images), 1, "dialogue-susie.svg missing portrait image")
-        self.assertIn("arrow-blink", content, "dialogue-susie.svg missing arrow-blink animation")
+        self.assertIn("blink-arrow", content, "dialogue-susie.svg missing blink-arrow animation")
         self.assertIn("@media (prefers-reduced-motion: reduce)", content, "dialogue-susie.svg missing reduced motion support")
         self.assertIn("@media (prefers-color-scheme: dark)", content, "dialogue-susie.svg missing dark mode support")
 

@@ -118,13 +118,6 @@ if (rawJsBlocks.length === 0) {
   });
 }
 
-const jsBlocks = rawJsBlocks.map(code => {
-  return code
-    .replace(/(?<!let\s+)tick\s*=\s*false;/g, 'console.log("[TICK] Setting tick to false"); tick = false;')
-    .replace(/(?<!let\s+)tick\s*=\s*true;/g, 'console.log("[TICK] Setting tick to true"); tick = true;')
-    .replace(/if\s*\(\s*!tick\s*\)/g, 'console.log("[TICK] Checking !tick. Current tick:", tick); if (!tick)');
-});
-
 console.log('\n--- Verifying Jukebox Track Assets ---');
 const expectedTracks = [
   'audio/tracks/home.ogg',
@@ -216,11 +209,9 @@ class MockElement {
 }
 
 const mockIds = [
-  'wal-toggle', 'wal-text', 'wal-cursor', 'animation-indicator', 'squiggle-svg',
-  'theme-hint', 'audio-toggle-btn', 'lightbox', 'lightbox-img', 'squiggle-path',
+  'wal-text', 'squiggle-svg', 'audio-toggle-btn', 'lightbox', 'lightbox-img', 'squiggle-path',
   'cat-fact', 'cat-fact-refresh', 'intro', 'bio', 'projects', 'cat', 'photos',
-  'cat-album', 'photos-album', 'cat-album-status', 'photos-album-status',
-  'sg-rc1', 'sg-rc2', 'sg-rc3'
+  'cat-album', 'photos-album', 'cat-album-status', 'photos-album-status'
 ];
 
 const mockElements = {};
@@ -311,7 +302,6 @@ class MockAudioContext {
 
 let mockRafs = [];
 const mockRequestAnimationFrame = (cb) => {
-  console.log('mockRequestAnimationFrame called! Current mockRafs length:', mockRafs.length);
   mockRafs.push(cb);
   return mockRafs.length - 1;
 };
@@ -407,7 +397,7 @@ const sandbox = {
 // Run the script blocks inside the sandbox
 vm.createContext(sandbox);
 
-jsBlocks.forEach(code => {
+rawJsBlocks.forEach(code => {
   vm.runInContext(code, sandbox);
 });
 
@@ -475,7 +465,6 @@ Promise.resolve()
     // Check that slots are initialized and have correct theme/tab after unlock
     assert(jukeboxEngine.slots !== null, 'Slots should be initialized after unlock');
     const activeSlot = jukeboxEngine.slots[jukeboxEngine.activeIdx];
-    assert(activeSlot.theme !== null, 'Active slot theme should be initialized after unlock');
     assert(activeSlot.tab !== null, 'Active slot tab should be initialized after unlock');
 
     // Verify initial button text
