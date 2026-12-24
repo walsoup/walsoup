@@ -46,14 +46,9 @@ away from the keyboard: cats (i photograph them and collect cat facts), doodling
 <td><code>kotlin</code> · <code>python</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/walsoup/gemwallet"><strong>gemwallet</strong></a></td>
+<td><a href="https://github.com/walsoup/gem"><img src="./assets/icon-gem.png" width="16" height="16" alt="" align="absmiddle">&nbsp;<strong>gem</strong></a></td>
 <td>finance tracker for android. encrypted local db, no telemetry, works offline. optional api if you want sync.</td>
 <td><code>kotlin</code></td>
-</tr>
-<tr>
-<td><a href="https://github.com/walsoup/agent-base"><strong>agent-base</strong></a></td>
-<td>a small agent loop with streaming, reasoning logs and human approval.</td>
-<td><code>ts</code></td>
 </tr>
 <tr>
 <td><a href="https://github.com/walsoup/f680-repeater"><strong>f680-repeater</strong></a></td>
@@ -116,10 +111,6 @@ away from the keyboard: cats (i photograph them and collect cat facts), doodling
 <tr>
 <td><a href="https://github.com/walsoup/morocco-transit-map"><strong>morocco-transit-map</strong></a></td>
 <td>open-source public transit map and data pipeline for morocco.</td>
-</tr>
-<tr>
-<td><a href="https://github.com/walsoup/antigravity-proxy-rust"><strong>antigravity-proxy-rust</strong></a></td>
-<td>use google models with any openai/anthropic-compatible client.</td>
 </tr>
 <tr>
 <td><a href="https://github.com/walsoup/throttlestop-hp-linux"><strong>throttlestop-hp-linux</strong></a></td>

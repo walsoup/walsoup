@@ -128,7 +128,9 @@ class TestProfileAssets(unittest.TestCase):
         self.assertIn("walsoup/Serifu", building_section, "serifu should be in building section")
         self.assertIn("walsoup/ditto", building_section, "ditto should be in building section")
         self.assertIn("walsoup/easypan", building_section, "easypan should be in building section")
-        self.assertIn("walsoup/gemwallet", building_section, "gemwallet should be in building section")
+        self.assertIn("walsoup/gem", building_section, "gem should be in building section")
+        self.assertNotIn("walsoup/gemwallet", building_section, "gemwallet was renamed to gem")
+        self.assertNotIn("walsoup/agent-base", building_section, "agent-base is private and should not be listed")
         self.assertLess(building_section.index("walsoup/Serifu"), building_section.index("walsoup/ditto"),
                         "serifu should be listed first")
         self.assertNotIn("walsoup/bitnet", building_section, "bitnet is gone and should not be listed")
@@ -143,6 +145,7 @@ class TestProfileAssets(unittest.TestCase):
         self.assertIn("walsoup/teardown", smaller_section, "teardown should be in smaller section")
         self.assertNotIn("walsoup/tether-compass", smaller_section, "tether-compass is private and should not be listed")
         self.assertNotIn("walsoup/DirectMoutamadris", smaller_section, "DirectMoutamadris is private and should not be listed")
+        self.assertNotIn("walsoup/antigravity-proxy-rust", smaller_section, "antigravity-proxy-rust is private and should not be listed")
 
         stack_section = readme.split("sec-eth0.svg")[1]
         self.assertIn("eth0: flags=67<UP,BROADCAST,RUNNING>", stack_section, "stack section should use an ifconfig block")
