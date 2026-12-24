@@ -31,6 +31,11 @@ away from the keyboard: cats (i photograph them and collect cat facts), doodling
 <thead><tr><th align="left">project</th><th align="left">what it does</th><th align="left">stack</th></tr></thead>
 <tbody>
 <tr>
+<td><a href="https://verso.souphater.page"><img src="./assets/icon-verso.png" width="16" height="16" alt="" align="absmiddle">&nbsp;<strong>verso</strong></a></td>
+<td>helps teachers build print-ready lesson sheets, exams, quizzes and answer keys.</td>
+<td><code>ts</code></td>
+</tr>
+<tr>
 <td><a href="https://github.com/walsoup/Serifu"><img src="./assets/icon-serifu.png" width="16" height="16" alt="" align="absmiddle">&nbsp;<strong>serifu</strong></a></td>
 <td>translates manga, manhua and manhwa in place on android.</td>
 <td><code>kotlin</code></td>

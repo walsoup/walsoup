@@ -125,14 +125,17 @@ class TestProfileAssets(unittest.TestCase):
 
         # Verify categorization of projects
         building_section = readme.split("sec-tcp.svg")[1].split("sec-hf.svg")[0]
+        self.assertIn("verso.souphater.page", building_section, "verso should be in building section")
         self.assertIn("walsoup/Serifu", building_section, "serifu should be in building section")
         self.assertIn("walsoup/ditto", building_section, "ditto should be in building section")
         self.assertIn("walsoup/easypan", building_section, "easypan should be in building section")
         self.assertIn("walsoup/gem", building_section, "gem should be in building section")
         self.assertNotIn("walsoup/gemwallet", building_section, "gemwallet was renamed to gem")
         self.assertNotIn("walsoup/agent-base", building_section, "agent-base is private and should not be listed")
+        self.assertLess(building_section.index("verso.souphater.page"), building_section.index("walsoup/Serifu"),
+                        "verso should be listed before serifu")
         self.assertLess(building_section.index("walsoup/Serifu"), building_section.index("walsoup/ditto"),
-                        "serifu should be listed first")
+                        "serifu should be listed before ditto")
         self.assertNotIn("walsoup/bitnet", building_section, "bitnet is gone and should not be listed")
         self.assertNotIn("walsoup/intel-arc-llm", building_section, "intel-arc-llm is private and should not be listed")
 

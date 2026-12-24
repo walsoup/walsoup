@@ -749,6 +749,7 @@
       white-space: nowrap;
     }
     body.theme-banana .wal-bottom-info { background: var(--audio-btn-bg); border: 1px solid var(--audio-btn-border); color: var(--audio-btn-color); box-shadow: var(--audio-btn-shadow); }
+    .wal-bottom-info[hidden] { display: none; }
     .wal-bottom-info:hover,
     .wal-bottom-info:focus-visible {
       opacity: 1;
@@ -1426,7 +1427,8 @@
       padding: 1rem 0 1.1rem;
       border-top: 1px solid rgba(128, 128, 128, 0.25);
     }
-    .project-item .project-name { grid-area: 1 / 1; justify-self: start; overflow-wrap: anywhere; }
+    .project-item .project-name { grid-area: 1 / 1; justify-self: start; overflow-wrap: anywhere; display: inline-flex; align-items: center; gap: 0.45rem; }
+    .project-icon { width: 18px; height: 18px; border-radius: 4px; flex-shrink: 0; object-fit: cover; }
     .project-item .project-meta { grid-area: 1 / 2; margin-top: 0; white-space: nowrap; }
     .project-item .project-desc { grid-area: 2 / 1 / 3 / -1; line-height: 1.45; }
 
@@ -2373,7 +2375,7 @@
     <button id="audio-toggle-btn" class="audio-toggle-btn" aria-label="Mute background audio" title="Mute background audio">🔊</button>
   </div>
 
-  <button class="wal-bottom-info" id="wal-bottom-info" aria-label="Credits & Copyright" title="Credits & Copyright">
+  <button class="wal-bottom-info" id="wal-bottom-info" aria-label="Credits & Copyright" title="Credits & Copyright" hidden>
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="10" />
       <line x1="12" y1="16" x2="12" y2="12" />
@@ -2596,22 +2598,27 @@
           <p class="text-lg mb-4">stuff i build to kill time. all on <a class="project-name" href="https://github.com/walsoup" target="_blank" rel="noopener noreferrer">github</a>.</p>
           <ul class="project-list" role="list">
             <li class="project-item">
-              <a class="project-name" href="https://github.com/walsoup/Serifu" target="_blank" rel="noopener noreferrer">serifu</a>
+              <a class="project-name" href="https://verso.souphater.page" target="_blank" rel="noopener noreferrer"><img class="project-icon" src="assets/icon-verso.png" width="18" height="18" alt="">verso</a>
+              <p class="project-desc">helps teachers build print-ready lesson sheets, exams, quizzes and answer keys.</p>
+              <p class="project-meta">ts</p>
+            </li>
+            <li class="project-item">
+              <a class="project-name" href="https://github.com/walsoup/Serifu" target="_blank" rel="noopener noreferrer"><img class="project-icon" src="assets/icon-serifu.png" width="18" height="18" alt="">serifu</a>
               <p class="project-desc">translates manga, manhua and manhwa in place on android.</p>
               <p class="project-meta">kotlin</p>
             </li>
             <li class="project-item">
-              <a class="project-name" href="https://github.com/walsoup/ditto" target="_blank" rel="noopener noreferrer">ditto</a>
+              <a class="project-name" href="https://github.com/walsoup/ditto" target="_blank" rel="noopener noreferrer"><img class="project-icon" src="assets/icon-ditto.png" width="18" height="18" alt="">ditto</a>
               <p class="project-desc">record a voice note on android and it lands in whatever chat you're in. typing on glass sucks.</p>
               <p class="project-meta">kotlin</p>
             </li>
             <li class="project-item">
-              <a class="project-name" href="https://github.com/walsoup/easypan" target="_blank" rel="noopener noreferrer">easypan</a>
+              <a class="project-name" href="https://github.com/walsoup/easypan" target="_blank" rel="noopener noreferrer"><img class="project-icon" src="assets/icon-easypan.png" width="18" height="18" alt="">easypan</a>
               <p class="project-desc">share your computer's internet over bluetooth on android, no root. vpnservice app + rfcomm daemon for linux/windows.</p>
               <p class="project-meta">kotlin · python</p>
             </li>
             <li class="project-item">
-              <a class="project-name" href="https://github.com/walsoup/gem" target="_blank" rel="noopener noreferrer">gem</a>
+              <a class="project-name" href="https://github.com/walsoup/gem" target="_blank" rel="noopener noreferrer"><img class="project-icon" src="assets/icon-gem.png" width="18" height="18" alt="">gem</a>
               <p class="project-desc">finance tracker for android. encrypted local db, no telemetry, works offline. optional api if you want sync.</p>
               <p class="project-meta">kotlin</p>
             </li>
@@ -2621,7 +2628,7 @@
               <p class="project-meta">networking</p>
             </li>
             <li class="project-item">
-              <a class="project-name" href="https://github.com/walsoup/bobby-bot" target="_blank" rel="noopener noreferrer">bobby-bot</a>
+              <a class="project-name" href="https://github.com/walsoup/bobby-bot" target="_blank" rel="noopener noreferrer"><img class="project-icon" src="assets/icon-bobby-bot.png" width="18" height="18" alt="">bobby-bot</a>
               <p class="project-desc">a discord bot for moderation and chat, with an ai companion and a cat mascot.</p>
               <p class="project-meta">discord</p>
             </li>
