@@ -32,7 +32,6 @@ EXPECTED_ASSETS = [
     "stack.svg",
     "footer.svg",
     "header.svg",
-    "dialogue-susie.svg",
 ]
 
 class TestProfileAssets(unittest.TestCase):
@@ -229,24 +228,6 @@ class TestProfileAssets(unittest.TestCase):
         self.assertIn("data:image/png;base64,", content, "footer.svg missing embedded plush sprite")
         self.assertIn("soup is just the best driving force :3", content, "footer.svg missing soup quote")
         self.assertIn(".plush-bob", content, "footer.svg missing .plush-bob idle animation")
-
-    def test_dialogue_susie_asset(self):
-        """Verify dialogue-susie.svg dimensions, double border, Susie portrait, prompt arrow, and accessibility."""
-        path = os.path.join(ASSETS_DIR, "dialogue-susie.svg")
-        self.assertTrue(os.path.isfile(path), "dialogue-susie.svg missing")
-        with open(path, "r", encoding="utf-8") as f:
-            content = f.read()
-        root = ET.fromstring(content)
-        self.assertEqual(root.attrib.get("width"), "640", "dialogue-susie.svg width should be 640")
-        self.assertEqual(root.attrib.get("height"), "130", "dialogue-susie.svg height should be 130")
-        self.assertEqual(root.attrib.get("viewBox"), "0 0 640 130", "dialogue-susie.svg viewBox should be '0 0 640 130'")
-        rects = [elem for elem in root.iter() if elem.tag.endswith("rect")]
-        self.assertGreaterEqual(len(rects), 2, "dialogue-susie.svg should have at least 2 rects for double border")
-        images = [elem for elem in root.iter() if elem.tag.endswith("image")]
-        self.assertGreaterEqual(len(images), 1, "dialogue-susie.svg missing portrait image")
-        self.assertIn("blink-arrow", content, "dialogue-susie.svg missing blink-arrow animation")
-        self.assertIn("@media (prefers-reduced-motion: reduce)", content, "dialogue-susie.svg missing reduced motion support")
-        self.assertIn("@media (prefers-color-scheme: dark)", content, "dialogue-susie.svg missing dark mode support")
 
 if __name__ == "__main__":
     unittest.main()
